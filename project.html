@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-World Project — DAA Mastery Hub</title>
+    <meta name="description" content="A resume-worthy project integrating multiple DAA concepts: Smart Logistics Route Optimizer using divide & conquer, greedy, DP, and graph algorithms.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/units.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><span class="logo-icon">⟨/⟩</span><span class="logo-text">DAA <span class="accent">Mastery</span></span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">Units <span class="arrow">▾</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="units/unit1.html">Unit 1: Foundations</a></li>
+                        <li><a href="units/unit2.html">Unit 2: Divide & Conquer</a></li>
+                        <li><a href="units/unit3.html">Unit 3: Greedy Algorithms</a></li>
+                        <li><a href="units/unit4.html">Unit 4: Dynamic Programming</a></li>
+                        <li><a href="units/unit5.html">Unit 5: Backtracking & B&B</a></li>
+                    </ul>
+                </li>
+                <li><a href="algorithms.html">Algorithms</a></li>
+                <li><a href="project.html" class="active">Project</a></li>
+                <li><a href="practice.html">Practice</a></li>
+                <li><a href="studyplan.html">Study Plan</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <section class="unit-hero">
+        <div class="container">
+            <span class="unit-badge">Resume-Worthy</span>
+            <h1>🚀 Smart Logistics <span class="gradient-text">Route Optimizer</span></h1>
+            <p class="unit-desc">One integrated project using ALL major DAA concepts — algorithm analysis, divide & conquer, greedy, dynamic programming, backtracking, and branch & bound.</p>
+        </div>
+    </section>
+
+    <div class="unit-content-wrapper">
+
+        <!-- Project Overview -->
+        <section class="concept-section" id="overview">
+            <h2 class="concept-title"><span class="emoji">📋</span> Project Overview</h2>
+            <div class="concept-body">
+                <div class="info-box intuition">
+                    <span class="info-box-label">💡 The Big Picture</span>
+                    <h4>What are we building?</h4>
+                    <p>A <strong>Smart Logistics Route Optimizer</strong> for a delivery company. Given a set of delivery locations, package priorities, vehicle capacities, and time windows — the system optimizes:</p>
+                    <ul>
+                        <li>🗺️ <strong>Route planning</strong> (shortest paths between locations)</li>
+                        <li>📦 <strong>Package loading</strong> (knapsack — which packages in which vehicle)</li>
+                        <li>⏰ <strong>Scheduling</strong> (job sequencing with deadlines)</li>
+                        <li>🔄 <strong>Tour optimization</strong> (TSP — visiting all locations efficiently)</li>
+                        <li>💾 <strong>Data compression</strong> (Huffman coding for transmitting route data)</li>
+                    </ul>
+                </div>
+
+                <div class="info-box technical">
+                    <span class="info-box-label">⚙️ DAA Concepts Used</span>
+                    <div class="dry-run">
+                        <table>
+                            <thead><tr><th>Concept</th><th>Where Used</th><th>Why</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Algorithm Analysis</strong></td><td>Everywhere</td><td>Compare different approaches, choose optimal</td></tr>
+                                <tr><td><strong>Binary Search</strong></td><td>Finding optimal delivery time slots</td><td>Search in sorted time windows</td></tr>
+                                <tr><td><strong>Merge Sort</strong></td><td>Sorting packages by priority/deadline</td><td>Stable sort needed for multi-criteria</td></tr>
+                                <tr><td><strong>Quick Sort</strong></td><td>Sorting locations by distance</td><td>Fast in-place sorting</td></tr>
+                                <tr><td><strong>Dijkstra's</strong></td><td>Shortest path between locations</td><td>Non-negative road distances</td></tr>
+                                <tr><td><strong>Prim's/Kruskal's</strong></td><td>Minimum cost network design</td><td>Connect all warehouses with min cost</td></tr>
+                                <tr><td><strong>Fractional Knapsack</strong></td><td>Partial package loading</td><td>Maximize value per vehicle (divisible goods)</td></tr>
+                                <tr><td><strong>0/1 Knapsack</strong></td><td>Full package loading</td><td>Each package: include or exclude</td></tr>
+                                <tr><td><strong>Job Sequencing</strong></td><td>Delivery scheduling</td><td>Maximize on-time deliveries</td></tr>
+                                <tr><td><strong>Huffman Coding</strong></td><td>Route data compression</td><td>Efficient wireless data transmission</td></tr>
+                                <tr><td><strong>Floyd-Warshall</strong></td><td>All-pairs shortest paths</td><td>Pre-compute distances between all locations</td></tr>
+                                <tr><td><strong>LCS</strong></td><td>Comparing route patterns</td><td>Find common sub-routes between days</td></tr>
+                                <tr><td><strong>N-Queens / Backtracking</strong></td><td>Vehicle-zone assignment</td><td>Assign vehicles to zones with no conflicts</td></tr>
+                                <tr><td><strong>Branch & Bound</strong></td><td>TSP for optimal tour</td><td>Find the best delivery tour</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <span class="tip-icon">🎯</span>
+                    <p><strong>Resume Value:</strong> This project demonstrates practical application of 14+ algorithms, performance analysis, and system design — exactly what interviewers at product companies and startups look for.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 1 -->
+        <section class="concept-section" id="phase1">
+            <h2 class="concept-title"><span class="emoji">1️⃣</span> Phase 1: Data Foundation & Sorting</h2>
+            <div class="concept-body">
+                <div class="info-box example">
+                    <span class="info-box-label">📝 Phase Details</span>
+                    <h4>Objective</h4>
+                    <p>Build the data layer and implement efficient sorting for delivery packages and locations.</p>
+                    
+                    <h4 style="margin-top: 1rem;">Concepts Required</h4>
+                    <ul>
+                        <li>Algorithm Analysis (Big-O) — analyze each implementation</li>
+                        <li>Merge Sort — stable sort for packages (priority + deadline)</li>
+                        <li>Quick Sort — fast sort for locations by distance</li>
+                        <li>Binary Search — find time slots</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1rem;">Tasks</h4>
+                    <ul>
+                        <li>Design data structures for packages (id, weight, value, deadline, destination)</li>
+                        <li>Design graph representation for city locations (adjacency list)</li>
+                        <li>Implement Merge Sort for multi-criteria package sorting</li>
+                        <li>Implement Quick Sort with randomized pivot for location sorting</li>
+                        <li>Implement Binary Search for time window lookups</li>
+                        <li>Write complexity analysis for each implementation</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1rem;">Expected Output</h4>
+                    <ul>
+                        <li>Sorted package list by priority, then by deadline</li>
+                        <li>Sorted location list by distance from warehouse</li>
+                        <li>Binary search function returning optimal time slots</li>
+                        <li>Written complexity analysis document</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 2 -->
+        <section class="concept-section" id="phase2">
+            <h2 class="concept-title"><span class="emoji">2️⃣</span> Phase 2: Graph Algorithms & Path Finding</h2>
+            <div class="concept-body">
+                <div class="info-box example">
+                    <span class="info-box-label">📝 Phase Details</span>
+                    <h4>Objective</h4>
+                    <p>Build the route-finding engine using graph algorithms.</p>
+                    
+                    <h4 style="margin-top: 1rem;">Concepts Required</h4>
+                    <ul>
+                        <li>Dijkstra's Algorithm — single-source shortest paths</li>
+                        <li>Floyd-Warshall — all-pairs shortest paths for the distance matrix</li>
+                        <li>Prim's / Kruskal's — minimum spanning tree for network design</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1rem;">Tasks</h4>
+                    <ul>
+                        <li>Implement Dijkstra's with min-heap for city graph (15-20 nodes)</li>
+                        <li>Implement Floyd-Warshall for pre-computing the full distance matrix</li>
+                        <li>Implement Kruskal's with Union-Find for MST</li>
+                        <li>Compare Dijkstra vs Floyd performance on your graph</li>
+                        <li>Visualize the MST and shortest paths</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1rem;">Expected Output</h4>
+                    <ul>
+                        <li>Distance matrix (all pairs shortest paths)</li>
+                        <li>MST of warehouse network with total cost</li>
+                        <li>Path reconstruction (not just distances)</li>
+                        <li>Performance comparison report</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 3 -->
+        <section class="concept-section" id="phase3">
+            <h2 class="concept-title"><span class="emoji">3️⃣</span> Phase 3: Optimization with Greedy & DP</h2>
+            <div class="concept-body">
+                <div class="info-box example">
+                    <span class="info-box-label">📝 Phase Details</span>
+                    <h4>Objective</h4>
+                    <p>Optimize package loading and delivery scheduling.</p>
+                    
+                    <h4 style="margin-top: 1rem;">Concepts Required</h4>
+                    <ul>
+                        <li>Fractional Knapsack — load divisible goods (bulk items)</li>
+                        <li>0/1 Knapsack — load individual packages</li>
+                        <li>Job Sequencing — schedule deliveries with deadlines</li>
+                        <li>Huffman Coding — compress route data for transmission</li>
+                        <li>LCS — find common sub-routes for efficiency</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1rem;">Tasks</h4>
+                    <ul>
+                        <li>Implement Fractional Knapsack for bulk loading</li>
+                        <li>Implement 0/1 Knapsack DP for individual packages per vehicle</li>
+                        <li>Compare Greedy vs DP solutions on the same package set</li>
+                        <li>Implement Job Sequencing for delivery scheduling</li>
+                        <li>Implement Huffman Coding for route data compression</li>
+                        <li>Implement LCS to find common sub-routes between different days</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1rem;">Expected Output</h4>
+                    <ul>
+                        <li>Optimal package loading per vehicle (with value & weight details)</li>
+                        <li>Delivery schedule maximizing on-time deliveries</li>
+                        <li>Compressed route data with compression ratio</li>
+                        <li>Greedy vs DP comparison report</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 4 -->
+        <section class="concept-section" id="phase4">
+            <h2 class="concept-title"><span class="emoji">4️⃣</span> Phase 4: Tour Optimization with Backtracking & B&B</h2>
+            <div class="concept-body">
+                <div class="info-box example">
+                    <span class="info-box-label">📝 Phase Details</span>
+                    <h4>Objective</h4>
+                    <p>Find the optimal delivery tour (TSP) and handle constraint satisfaction.</p>
+                    
+                    <h4 style="margin-top: 1rem;">Concepts Required</h4>
+                    <ul>
+                        <li>Backtracking — vehicle-zone assignment (like N-Queens)</li>
+                        <li>Branch and Bound — optimal TSP tour for each vehicle</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1rem;">Tasks</h4>
+                    <ul>
+                        <li>Implement vehicle-to-zone assignment using backtracking (no zone conflicts)</li>
+                        <li>Implement B&B for TSP on 8-10 delivery locations per vehicle</li>
+                        <li>Implement the bounding function (MST-based lower bound)</li>
+                        <li>Compare brute-force vs B&B performance</li>
+                        <li>Output the optimal tour with total distance</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1rem;">Expected Output</h4>
+                    <ul>
+                        <li>Valid vehicle-zone assignments</li>
+                        <li>Optimal delivery tour per vehicle</li>
+                        <li>Nodes explored: brute-force vs B&B comparison</li>
+                        <li>Total optimized distance</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 5 -->
+        <section class="concept-section" id="phase5">
+            <h2 class="concept-title"><span class="emoji">5️⃣</span> Phase 5: Integration & Analysis</h2>
+            <div class="concept-body">
+                <div class="info-box example">
+                    <span class="info-box-label">📝 Phase Details</span>
+                    <h4>Objective</h4>
+                    <p>Integrate all components, run end-to-end, and produce a final analysis report.</p>
+                    
+                    <h4 style="margin-top: 1rem;">Tasks</h4>
+                    <ul>
+                        <li>Integrate all phases into a single pipeline</li>
+                        <li>Create a main driver that runs the full optimization</li>
+                        <li>Test with different input sizes and measure performance</li>
+                        <li>Create a complexity analysis report comparing all algorithms used</li>
+                        <li>Write a project report suitable for resume/portfolio</li>
+                    </ul>
+
+                    <h4 style="margin-top: 1rem;">Expected Output</h4>
+                    <ul>
+                        <li>Complete optimized logistics plan (routes, schedules, loading)</li>
+                        <li>Performance benchmarks with charts</li>
+                        <li>Final report documenting algorithms, complexity, and trade-offs</li>
+                    </ul>
+                </div>
+
+                <div class="info-box application">
+                    <span class="info-box-label">🌍 How to Present This</span>
+                    <h4>Resume Bullet Point:</h4>
+                    <p style="padding: 12px; background: var(--bg-secondary); border-radius: 8px; font-style: italic;">"Built a Smart Logistics Route Optimizer implementing 14+ algorithms (Dijkstra, Floyd-Warshall, Knapsack DP, Branch & Bound TSP) in C++, reducing simulated delivery distance by 35% and achieving O(nW) optimal package loading across a 20-node city network."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack -->
+        <section class="concept-section" id="tech-stack">
+            <h2 class="concept-title"><span class="emoji">🛠️</span> Recommended Tech Stack</h2>
+            <div class="concept-body">
+                <div class="info-box technical">
+                    <span class="info-box-label">⚙️ Tools & Languages</span>
+                    <div class="dry-run">
+                        <table>
+                            <thead><tr><th>Component</th><th>Technology</th><th>Why</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Language</strong></td><td>C++ (preferred) or Python</td><td>C++ for performance; Python for rapid prototyping</td></tr>
+                                <tr><td><strong>Data structures</strong></td><td>STL (vector, priority_queue, map)</td><td>Industry-standard, exam-relevant</td></tr>
+                                <tr><td><strong>Visualization</strong></td><td>Python matplotlib or HTML/JS</td><td>Graph and route visualization</td></tr>
+                                <tr><td><strong>Version control</strong></td><td>Git + GitHub</td><td>Portfolio visibility</td></tr>
+                                <tr><td><strong>Documentation</strong></td><td>Markdown README</td><td>Professional presentation</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>DAA Mastery Hub — Built for exam success 🎯</p></div></div></footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

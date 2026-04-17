@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3: Greedy Algorithms — DAA Mastery Hub</title>
+    <meta name="description" content="Master Greedy Algorithms: Fractional Knapsack, Job Sequencing, Huffman Coding, Prim's, Kruskal's, and Dijkstra's with examples and proofs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/units.css">
+</head>
+<body class="unit-page" data-unit="3">
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo"><span class="logo-icon">⟨/⟩</span><span class="logo-text">DAA <span class="accent">Mastery</span></span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="../index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle active">Units <span class="arrow">▾</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="unit1.html">Unit 1: Foundations</a></li>
+                        <li><a href="unit2.html">Unit 2: Divide & Conquer</a></li>
+                        <li><a href="unit3.html" class="active">Unit 3: Greedy Algorithms</a></li>
+                        <li><a href="unit4.html">Unit 4: Dynamic Programming</a></li>
+                        <li><a href="unit5.html">Unit 5: Backtracking & B&B</a></li>
+                    </ul>
+                </li>
+                <li><a href="../algorithms.html">Algorithms</a></li>
+                <li><a href="../project.html">Project</a></li>
+                <li><a href="../practice.html">Practice</a></li>
+                <li><a href="../studyplan.html">Study Plan</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <section class="unit-hero">
+        <div class="container">
+            <span class="unit-badge">Unit 3 of 5</span>
+            <h1>Greedy <span class="gradient-text">Algorithms</span></h1>
+            <p class="unit-desc">Make the locally optimal choice at each step, hoping it leads to a globally optimal solution. Sometimes it works perfectly — and sometimes it fails spectacularly.</p>
+        </div>
+    </section>
+
+    <div class="unit-content-wrapper">
+        <div class="toc">
+            <h3>📋 In This Unit</h3>
+            <div class="toc-list">
+                <a href="#greedy-principle"><span class="toc-num">3.1</span> Greedy Method Fundamentals</a>
+                <a href="#fractional-knapsack"><span class="toc-num">3.2</span> Fractional Knapsack</a>
+                <a href="#job-sequencing"><span class="toc-num">3.3</span> Job Sequencing</a>
+                <a href="#huffman"><span class="toc-num">3.4</span> Huffman Coding</a>
+                <a href="#mst"><span class="toc-num">3.5</span> Prim's & Kruskal's (MST)</a>
+                <a href="#dijkstra"><span class="toc-num">3.6</span> Dijkstra's Shortest Path</a>
+                <a href="#quiz3"><span class="toc-num">3.7</span> Self-Test Quiz</a>
+            </div>
+        </div>
+
+        <!-- 3.1 Greedy Fundamentals -->
+        <section class="concept-section" id="greedy-principle">
+            <h2 class="concept-title"><span class="emoji">💰</span> 3.1 Greedy Method Fundamentals</h2>
+            <div class="concept-body">
+                <div class="info-box intuition">
+                    <span class="info-box-label">💡 Intuition</span>
+                    <h4>When does Greedy work?</h4>
+                    <p>Imagine you're at a buffet and want to get the most expensive meal on your plate. Greedy says: "Always take the most expensive item available." This works perfectly if you can take fractions (grab some caviar, some lobster). But if items are whole (you either take the lobster or leave it), greedy can fail!</p>
+                    <p><strong>Two conditions for greedy to work:</strong></p>
+                    <ul>
+                        <li><strong>Greedy Choice Property:</strong> A locally optimal choice leads to a globally optimal solution</li>
+                        <li><strong>Optimal Substructure:</strong> An optimal solution contains optimal solutions to subproblems</li>
+                    </ul>
+                </div>
+
+                <div class="info-box trap">
+                    <span class="info-box-label">⚠️ Critical Exam Point</span>
+                    <ul>
+                        <li><strong>Greedy works for:</strong> Fractional Knapsack, Huffman, MST, Dijkstra (non-negative weights), Activity Selection</li>
+                        <li><strong>Greedy FAILS for:</strong> 0/1 Knapsack, TSP, General Shortest Path (negative weights) → Use DP instead!</li>
+                        <li>The hardest part of greedy: <strong>proving</strong> that the greedy choice is correct (exchange argument)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.2 Fractional Knapsack -->
+        <section class="concept-section" id="fractional-knapsack">
+            <h2 class="concept-title"><span class="emoji">🎒</span> 3.2 Fractional Knapsack</h2>
+            <div class="concept-body">
+                <div class="info-box intuition">
+                    <span class="info-box-label">💡 Intuition</span>
+                    <p>You have a knapsack of capacity W. Items have weights and values. You CAN take fractions. <strong>Strategy:</strong> Sort by value-per-weight ratio (value/weight), take the highest ratio first, take fractions of the last item if needed.</p>
+                </div>
+
+                <div class="info-box example">
+                    <span class="info-box-label">📝 Dry Run</span>
+                    <h4>W = 50, Items: [(60,10), (100,20), (120,30)] → (value, weight)</h4>
+                    <div class="step-list">
+                        <div class="step-item">
+                            <h4>Calculate value/weight ratios</h4>
+                            <p>Item 1: 60/10 = <strong>6.0</strong>, Item 2: 100/20 = <strong>5.0</strong>, Item 3: 120/30 = <strong>4.0</strong></p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Sort by ratio (descending): Item 1, Item 2, Item 3</h4>
+                            <p>Remaining capacity = 50</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Take Item 1 (weight=10, full)</h4>
+                            <p>Profit += 60, Remaining = 50 - 10 = 40</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Take Item 2 (weight=20, full)</h4>
+                            <p>Profit += 100, Remaining = 40 - 20 = 20</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Take Item 3 (weight=30, but only 20 fits → take 20/30 fraction)</h4>
+                            <p>Profit += 120 × (20/30) = 80, Remaining = 0</p>
+                        </div>
+                    </div>
+                    <div class="formula">
+                        <span class="label">Total Profit</span>
+                        60 + 100 + 80 = 240
+                    </div>
+                    <p><strong>Time Complexity:</strong> O(n log n) for sorting + O(n) for selection = <span class="math">O(n log n)</span></p>
+                </div>
+
+                <div class="info-box trap">
+                    <span class="info-box-label">⚠️ Exam Traps</span>
+                    <ul>
+                        <li><strong>Trap:</strong> Greedy works for FRACTIONAL knapsack but NOT for 0/1 knapsack! In 0/1, you might skip a high-ratio item to fit two smaller items with better total value</li>
+                        <li><strong>Trap:</strong> Don't sort by value alone or weight alone — sort by <em>ratio</em>!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.3 Job Sequencing -->
+        <section class="concept-section" id="job-sequencing">
+            <h2 class="concept-title"><span class="emoji">📋</span> 3.3 Job Sequencing with Deadlines</h2>
+            <div class="concept-body">
+                <div class="info-box intuition">
+                    <span class="info-box-label">💡 Intuition</span>
+                    <p>You have n jobs, each takes 1 unit of time. Each job has a deadline and a profit. You can do at most one job per time slot. <strong>Goal:</strong> Maximize total profit.</p>
+                    <p><strong>Strategy:</strong> Sort jobs by profit (descending). For each job, assign it to the latest available slot before its deadline.</p>
+                </div>
+
+                <div class="info-box example">
+                    <span class="info-box-label">📝 Dry Run</span>
+                    <h4>Jobs: J1(2,100), J2(1,19), J3(2,27), J4(1,25), J5(3,15) → (deadline, profit)</h4>
+                    <div class="step-list">
+                        <div class="step-item">
+                            <h4>Sort by profit: J1(100), J3(27), J4(25), J2(19), J5(15)</h4>
+                            <p>Max deadline = 3, so slots: [_, _, _] (slots 1, 2, 3)</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>J1 (deadline=2, profit=100): Place in slot 2</h4>
+                            <p>Slots: [_, <strong>J1</strong>, _]</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>J3 (deadline=2, profit=27): Slot 2 taken, try slot 1 → place in slot 1</h4>
+                            <p>Slots: [<strong>J3</strong>, J1, _]</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>J4 (deadline=1, profit=25): Slot 1 taken → SKIP</h4>
+                            <p>Slots: [J3, J1, _]</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>J5 (deadline=3, profit=15): Place in slot 3</h4>
+                            <p>Slots: [J3, J1, <strong>J5</strong>]</p>
+                        </div>
+                    </div>
+                    <div class="formula">
+                        <span class="label">Result</span>
+                        Jobs: J3, J1, J5 | Total Profit = 27 + 100 + 15 = 142
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.4 Huffman Coding -->
+        <section class="concept-section" id="huffman">
+            <h2 class="concept-title"><span class="emoji">🌳</span> 3.4 Huffman Coding</h2>
+            <div class="concept-body">
+                <div class="info-box intuition">
+                    <span class="info-box-label">💡 Intuition</span>
+                    <p>In standard encoding (ASCII), every character uses 8 bits. But 'e' appears much more often than 'z'. <strong>Huffman's idea:</strong> Give frequent characters SHORT codes, rare characters LONG codes. This is a <em>prefix code</em> — no code is a prefix of another, so decoding is unambiguous.</p>
+                </div>
+
+                <div class="info-box example">
+                    <span class="info-box-label">📝 Dry Run</span>
+                    <h4>Characters: a(5), b(9), c(12), d(13), e(16), f(45)</h4>
+                    <div class="step-list">
+                        <div class="step-item">
+                            <h4>Take two smallest: a(5) + b(9) = node(14)</h4>
+                            <p>Queue: [c(12), d(13), <strong>14</strong>, e(16), f(45)]</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Take two smallest: c(12) + d(13) = node(25)</h4>
+                            <p>Queue: [14, e(16), <strong>25</strong>, f(45)]</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Take two smallest: 14 + e(16) = node(30)</h4>
+                            <p>Queue: [25, <strong>30</strong>, f(45)]</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Take two smallest: 25 + 30 = node(55)</h4>
+                            <p>Queue: [f(45), <strong>55</strong>]</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Take two smallest: f(45) + 55 = root(100)</h4>
+                            <p>Tree complete!</p>
+                        </div>
+                    </div>
+                    <div class="dry-run">
+                        <table>
+                            <thead><tr><th>Character</th><th>Frequency</th><th>Huffman Code</th><th>Bits Used</th></tr></thead>
+                            <tbody>
+                                <tr><td>f</td><td>45</td><td>0</td><td>45 × 1 = 45</td></tr>
+                                <tr><td>c</td><td>12</td><td>100</td><td>12 × 3 = 36</td></tr>
+                                <tr><td>d</td><td>13</td><td>101</td><td>13 × 3 = 39</td></tr>
+                                <tr><td>a</td><td>5</td><td>1100</td><td>5 × 4 = 20</td></tr>
+                                <tr><td>b</td><td>9</td><td>1101</td><td>9 × 4 = 36</td></tr>
+                                <tr><td>e</td><td>16</td><td>111</td><td>16 × 3 = 48</td></tr>
+                                <tr class="highlight-row"><td colspan="3"><strong>Total</strong></td><td><strong>224 bits</strong> (vs 600 for fixed 6-bit)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="info-box application">
+                    <span class="info-box-label">🌍 Real-World Applications</span>
+                    <ul>
+                        <li><strong>ZIP/GZIP compression</strong> — uses Huffman coding as a core component</li>
+                        <li><strong>JPEG image compression</strong> — Huffman is used for entropy coding</li>
+                        <li><strong>MP3 audio</strong> — uses Huffman coding in its compression pipeline</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.5 MST -->
+        <section class="concept-section" id="mst">
+            <h2 class="concept-title"><span class="emoji">🌳</span> 3.5 Minimum Spanning Tree (Prim's & Kruskal's)</h2>
+            <div class="concept-body">
+                <div class="info-box intuition">
+                    <span class="info-box-label">💡 Intuition</span>
+                    <p>Connect all cities with roads using minimum total cost. The result is a <strong>tree</strong> (no cycles) that <strong>spans</strong> all vertices with <strong>minimum</strong> total edge weight.</p>
+                </div>
+
+                <div class="algo-compare">
+                    <div class="algo-side">
+                        <h4>🟢 Prim's Algorithm</h4>
+                        <div class="algo-prop"><span class="label">Strategy</span><span class="value">Grow MST from a vertex</span></div>
+                        <div class="algo-prop"><span class="label">How</span><span class="value">Always add cheapest edge connecting MST to non-MST vertex</span></div>
+                        <div class="algo-prop"><span class="label">Complexity</span><span class="value">O(V² ) or O(E log V) with min-heap</span></div>
+                        <div class="algo-prop"><span class="label">Best For</span><span class="value">Dense graphs (many edges)</span></div>
+                    </div>
+                    <div class="algo-vs">VS</div>
+                    <div class="algo-side">
+                        <h4>🔵 Kruskal's Algorithm</h4>
+                        <div class="algo-prop"><span class="label">Strategy</span><span class="value">Pick edges globally</span></div>
+                        <div class="algo-prop"><span class="label">How</span><span class="value">Sort all edges, pick smallest that doesn't form cycle (Union-Find)</span></div>
+                        <div class="algo-prop"><span class="label">Complexity</span><span class="value">O(E log E)</span></div>
+                        <div class="algo-prop"><span class="label">Best For</span><span class="value">Sparse graphs (few edges)</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.6 Dijkstra's -->
+        <section class="concept-section" id="dijkstra">
+            <h2 class="concept-title"><span class="emoji">🗺️</span> 3.6 Dijkstra's Shortest Path</h2>
+            <div class="concept-body">
+                <div class="info-box intuition">
+                    <span class="info-box-label">💡 Intuition</span>
+                    <p>Find the shortest path from a source to all other vertices. <strong>Strategy:</strong> Maintain distances, always process the vertex with the smallest known distance, and update neighbors (relax edges).</p>
+                    <p>Think of it like GPS: start from your location, explore the nearest unvisited intersection, update distances to neighbors.</p>
+                </div>
+
+                <div class="info-box example">
+                    <span class="info-box-label">📝 Dry Run</span>
+                    <h4>Graph with 5 vertices, source = 0</h4>
+                    <div class="dry-run">
+                        <table>
+                            <thead><tr><th>Step</th><th>Visited</th><th>dist[0]</th><th>dist[1]</th><th>dist[2]</th><th>dist[3]</th><th>dist[4]</th><th>Process</th></tr></thead>
+                            <tbody>
+                                <tr><td>Init</td><td>{}</td><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td><td>—</td></tr>
+                                <tr><td>1</td><td>{0}</td><td>0</td><td>4</td><td>∞</td><td>∞</td><td>8</td><td>Process 0</td></tr>
+                                <tr><td>2</td><td>{0,1}</td><td>0</td><td>4</td><td>12</td><td>∞</td><td>8</td><td>Process 1</td></tr>
+                                <tr><td>3</td><td>{0,1,4}</td><td>0</td><td>4</td><td>12</td><td>15</td><td>8</td><td>Process 4</td></tr>
+                                <tr><td>4</td><td>{0,1,4,2}</td><td>0</td><td>4</td><td>12</td><td>14</td><td>8</td><td>Process 2</td></tr>
+                                <tr class="highlight-row"><td>5</td><td>{0,1,4,2,3}</td><td>0</td><td>4</td><td>12</td><td>14</td><td>8</td><td>Process 3 ✅</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="info-box trap">
+                    <span class="info-box-label">⚠️ Exam Traps</span>
+                    <ul>
+                        <li><strong>Dijkstra FAILS with negative edge weights!</strong> Use Bellman-Ford for graphs with negative edges</li>
+                        <li><strong>Complexity depends on implementation:</strong> O(V²) with array, O((V+E) log V) with min-heap</li>
+                        <li>Dijkstra is a <strong>greedy</strong> algorithm — once a vertex is processed, its distance is final</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz -->
+        <section class="concept-section" id="quiz3">
+            <h2 class="concept-title"><span class="emoji">🎯</span> 3.7 Self-Test Quiz</h2>
+            <div class="concept-body">
+                <div class="quiz-container">
+                    <p class="quiz-question">Q1: Greedy approach works for which type of Knapsack?</p>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-correct="false"><span class="option-letter">A</span> 0/1 Knapsack</div>
+                        <div class="quiz-option" data-correct="true"><span class="option-letter">B</span> Fractional Knapsack</div>
+                        <div class="quiz-option" data-correct="false"><span class="option-letter">C</span> Both</div>
+                        <div class="quiz-option" data-correct="false"><span class="option-letter">D</span> Neither</div>
+                    </div>
+                    <div class="quiz-explanation"><strong>Explanation:</strong> Greedy works for Fractional Knapsack (sort by value/weight, take greedily). For 0/1 Knapsack, we need Dynamic Programming because the greedy choice may not lead to the optimal solution.</div>
+                </div>
+
+                <div class="quiz-container">
+                    <p class="quiz-question">Q2: Dijkstra's algorithm fails when the graph has:</p>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-correct="false"><span class="option-letter">A</span> Cycles</div>
+                        <div class="quiz-option" data-correct="true"><span class="option-letter">B</span> Negative edge weights</div>
+                        <div class="quiz-option" data-correct="false"><span class="option-letter">C</span> Multiple components</div>
+                        <div class="quiz-option" data-correct="false"><span class="option-letter">D</span> Self-loops</div>
+                    </div>
+                    <div class="quiz-explanation"><strong>Explanation:</strong> Dijkstra assumes once a vertex is processed, its shortest path is finalized. Negative edges can violate this assumption. Use Bellman-Ford for negative edges.</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="unit-nav">
+            <a href="unit2.html" class="unit-nav-link prev"><span class="nav-dir">← Previous</span><span class="nav-title">Unit 2: Divide & Conquer</span></a>
+            <a href="unit4.html" class="unit-nav-link next"><span class="nav-dir">Next Unit →</span><span class="nav-title">Unit 4: Dynamic Programming</span></a>
+        </div>
+    </div>
+
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>DAA Mastery Hub — Built for exam success 🎯</p></div></div></footer>
+    <script src="../js/main.js"></script>
+</body>
+</html>

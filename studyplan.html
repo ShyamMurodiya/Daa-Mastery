@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Plan — DAA Mastery Hub</title>
+    <meta name="description" content="Weekly study roadmap for DAA: unit-wise schedule, revision strategy, self-test checkpoints, and exam preparation timeline.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/units.css">
+    <style>
+        .week-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-lg);
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+        .week-card:hover {
+            border-color: var(--border-hover);
+        }
+        .week-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+        .week-card[data-week="1"]::before { background: var(--accent-primary); }
+        .week-card[data-week="2"]::before { background: var(--blue); }
+        .week-card[data-week="3"]::before { background: var(--cyan); }
+        .week-card[data-week="4"]::before { background: var(--pink); }
+        .week-card[data-week="5"]::before { background: var(--yellow); }
+        .week-card[data-week="6"]::before { background: var(--green); }
+        .week-card[data-week="7"]::before { background: var(--orange); }
+
+        .week-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+        }
+        .week-header h3 {
+            font-size: 1.2rem;
+        }
+        .week-unit {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            background: rgba(108, 92, 231, 0.1);
+            color: var(--accent-secondary);
+        }
+        .day-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--space-md);
+        }
+        .day-item {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: var(--space-md) var(--space-lg);
+        }
+        .day-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: var(--space-sm);
+        }
+        .day-tasks {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        .day-tasks strong {
+            color: var(--text-primary);
+        }
+        .checkpoint {
+            background: linear-gradient(135deg, rgba(0, 184, 148, 0.05), rgba(0, 206, 201, 0.05));
+            border: 1px solid rgba(0, 184, 148, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-xl) 0;
+        }
+        .checkpoint h4 {
+            color: var(--green);
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        .checkpoint ul {
+            padding-left: var(--space-lg);
+        }
+        .checkpoint li {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            padding: 4px 0;
+            position: relative;
+            padding-left: var(--space-md);
+        }
+        .checkpoint li::before {
+            content: '☐';
+            position: absolute;
+            left: 0;
+            color: var(--green);
+        }
+        .revision-strategy {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+        .revision-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            text-align: center;
+        }
+        .revision-card .rev-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-md);
+        }
+        .revision-card h4 {
+            font-size: 1rem;
+            margin-bottom: var(--space-sm);
+        }
+        .revision-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: var(--space-xl) 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-primary), var(--green));
+            opacity: 0.3;
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: var(--space-xl);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            border: 3px solid var(--bg-primary);
+        }
+        .timeline-item h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+        .timeline-item p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .pomodoro-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl);
+            text-align: center;
+            margin: var(--space-xl) 0;
+        }
+        .pomodoro-box .timer-display {
+            font-family: var(--font-mono);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-secondary);
+            margin: var(--space-lg) 0;
+        }
+        .pomodoro-controls {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+        }
+        .pomo-btn {
+            padding: 10px 24px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            font-family: var(--font-primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+        }
+        .pomo-btn:hover {
+            border-color: var(--accent-primary);
+            background: rgba(108, 92, 231, 0.1);
+        }
+        .pomo-btn.active {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: white;
+        }
+        .exam-tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+        .exam-tip {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+        }
+        .exam-tip .tip-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--accent-primary);
+            color: white;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+        }
+        .exam-tip h4 {
+            font-size: 1rem;
+            margin-bottom: var(--space-sm);
+        }
+        .exam-tip p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><span class="logo-icon">⟨/⟩</span><span class="logo-text">DAA <span class="accent">Mastery</span></span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">Units <span class="arrow">▾</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="units/unit1.html">Unit 1: Foundations</a></li>
+                        <li><a href="units/unit2.html">Unit 2: Divide & Conquer</a></li>
+                        <li><a href="units/unit3.html">Unit 3: Greedy Algorithms</a></li>
+                        <li><a href="units/unit4.html">Unit 4: Dynamic Programming</a></li>
+                        <li><a href="units/unit5.html">Unit 5: Backtracking & B&B</a></li>
+                    </ul>
+                </li>
+                <li><a href="algorithms.html">Algorithms</a></li>
+                <li><a href="project.html">Project</a></li>
+                <li><a href="practice.html">Practice</a></li>
+                <li><a href="studyplan.html" class="active">Study Plan</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <section class="unit-hero">
+        <div class="container">
+            <span class="unit-badge">Strategy</span>
+            <h1>7-Week <span class="gradient-text">Study Plan</span></h1>
+            <p class="unit-desc">A structured weekly roadmap with revision strategy, self-test checkpoints, and a built-in Pomodoro timer. Follow this plan to ace your DAA exam.</p>
+        </div>
+    </section>
+
+    <div class="unit-content-wrapper">
+
+        <!-- Pomodoro Timer -->
+        <section class="concept-section" id="pomodoro">
+            <h2 class="concept-title"><span class="emoji">⏱️</span> Study Timer (Pomodoro)</h2>
+            <div class="concept-body">
+                <div class="pomodoro-box">
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: var(--space-sm);">Focus Session</p>
+                    <div class="timer-display" id="timerDisplay">25:00</div>
+                    <div class="pomodoro-controls">
+                        <button class="pomo-btn active" id="startTimer" onclick="startPomodoro()">▶ Start</button>
+                        <button class="pomo-btn" id="pauseTimer" onclick="pausePomodoro()">⏸ Pause</button>
+                        <button class="pomo-btn" id="resetTimer" onclick="resetPomodoro()">↻ Reset</button>
+                        <button class="pomo-btn" onclick="setPomodoro(25)">25 min</button>
+                        <button class="pomo-btn" onclick="setPomodoro(50)">50 min</button>
+                        <button class="pomo-btn" onclick="setPomodoro(5)">5 min break</button>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: var(--space-md);">🎯 Use 25-min focused sessions for concept learning, 50-min for problem solving</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weekly Plan Overview -->
+        <section class="concept-section" id="overview">
+            <h2 class="concept-title"><span class="emoji">📅</span> Weekly Roadmap Overview</h2>
+            <div class="concept-body">
+                <div class="info-box technical">
+                    <span class="info-box-label">⚙️ 7-Week Plan at a Glance</span>
+                    <div class="dry-run">
+                        <table>
+                            <thead><tr><th>Week</th><th>Unit</th><th>Focus</th><th>Hours/Day</th><th>Goal</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Week 1</strong></td><td>Unit 1</td><td>Foundations, Complexity, Notations</td><td>2–3 hrs</td><td>Master analysis tools</td></tr>
+                                <tr><td><strong>Week 2</strong></td><td>Unit 2</td><td>Divide & Conquer algorithms</td><td>2–3 hrs</td><td>Dry run all D&C algorithms</td></tr>
+                                <tr><td><strong>Week 3</strong></td><td>Unit 3</td><td>Greedy algorithms</td><td>2–3 hrs</td><td>Know when greedy works/fails</td></tr>
+                                <tr><td><strong>Week 4</strong></td><td>Unit 4</td><td>Dynamic Programming</td><td>3–4 hrs</td><td>Fill DP tables fluently</td></tr>
+                                <tr><td><strong>Week 5</strong></td><td>Unit 5</td><td>Backtracking & B&B</td><td>2–3 hrs</td><td>Draw state-space trees</td></tr>
+                                <tr><td><strong>Week 6</strong></td><td>All</td><td>Revision + Comparisons</td><td>3–4 hrs</td><td>Compare paradigms fluently</td></tr>
+                                <tr class="highlight-row"><td><strong>Week 7</strong></td><td>All</td><td>Mock exams + Final polish</td><td>4–5 hrs</td><td>Exam-ready confidence</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Week 1 -->
+        <section class="concept-section" id="week1">
+            <h2 class="concept-title"><span class="emoji">1️⃣</span> Week 1: Foundations</h2>
+            <div class="concept-body">
+                <div class="week-card" data-week="1">
+                    <div class="week-header">
+                        <h3>Unit 1 — Algorithm Analysis & Notations</h3>
+                        <span class="week-unit">Estimated: 15 hours</span>
+                    </div>
+                    <div class="day-grid">
+                        <div class="day-item">
+                            <div class="day-label">Day 1–2</div>
+                            <div class="day-tasks">
+                                <strong>Time & Space Complexity</strong><br>
+                                → Read Unit 1, Section 1.1<br>
+                                → Count operations in loops (nested, dependent)<br>
+                                → Practice 5 complexity problems
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 3–4</div>
+                            <div class="day-tasks">
+                                <strong>Asymptotic Notations</strong><br>
+                                → Big-O, Θ, Ω formal definitions<br>
+                                → Practice proving f(n) = O(g(n))<br>
+                                → Learn the growth rate hierarchy
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 5–6</div>
+                            <div class="day-tasks">
+                                <strong>Recurrence Relations</strong><br>
+                                → Substitution method<br>
+                                → Recursion tree method<br>
+                                → Master Theorem — all 3 cases
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 7</div>
+                            <div class="day-tasks">
+                                <strong>Review & Self-Test</strong><br>
+                                → Take Unit 1 quiz<br>
+                                → Solve P1.1–P1.3 from Practice<br>
+                                → Flash-card review of notations
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkpoint">
+                    <h4>✅ Week 1 Checkpoint — Can You:</h4>
+                    <ul>
+                        <li>Analyze nested loops and express complexity in Big-O?</li>
+                        <li>Prove 3n² + 5n = O(n²) with specific c and n₀?</li>
+                        <li>Solve T(n) = 4T(n/2) + n using Master Theorem?</li>
+                        <li>Draw a recursion tree for T(n) = 2T(n/2) + n?</li>
+                        <li>Rank: O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ)?</li>
+                        <li>Identify when Master Theorem does NOT apply?</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Week 2 -->
+        <section class="concept-section" id="week2">
+            <h2 class="concept-title"><span class="emoji">2️⃣</span> Week 2: Divide & Conquer</h2>
+            <div class="concept-body">
+                <div class="week-card" data-week="2">
+                    <div class="week-header">
+                        <h3>Unit 2 — Binary Search, Merge Sort, Quick Sort</h3>
+                        <span class="week-unit">Estimated: 15 hours</span>
+                    </div>
+                    <div class="day-grid">
+                        <div class="day-item">
+                            <div class="day-label">Day 1–2</div>
+                            <div class="day-tasks">
+                                <strong>Binary Search</strong><br>
+                                → Iterative & recursive versions<br>
+                                → Variants: first/last occurrence, rotated array<br>
+                                → Dry run with 3 different examples
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 3–4</div>
+                            <div class="day-tasks">
+                                <strong>Merge Sort</strong><br>
+                                → Implement and dry run<br>
+                                → Solve T(n) = 2T(n/2) + n<br>
+                                → Count inversions problem
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 5–6</div>
+                            <div class="day-tasks">
+                                <strong>Quick Sort</strong><br>
+                                → Lomuto vs Hoare partition<br>
+                                → Trace worst case (sorted array)<br>
+                                → Randomized Quick Sort analysis
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 7</div>
+                            <div class="day-tasks">
+                                <strong>Comparison & Review</strong><br>
+                                → Merge vs Quick Sort table<br>
+                                → Strassen's overview + recurrence<br>
+                                → Unit 2 quiz + practice problems
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkpoint">
+                    <h4>✅ Week 2 Checkpoint — Can You:</h4>
+                    <ul>
+                        <li>Write Binary Search without bugs (handle overflow, edge cases)?</li>
+                        <li>Dry run Merge Sort on an 8-element array?</li>
+                        <li>Trace Quick Sort partition step-by-step?</li>
+                        <li>Explain WHY Quick Sort is O(n²) on sorted input?</li>
+                        <li>List 4 differences between Merge Sort and Quick Sort?</li>
+                        <li>Apply Master Theorem to Strassen's recurrence?</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Week 3 -->
+        <section class="concept-section" id="week3">
+            <h2 class="concept-title"><span class="emoji">3️⃣</span> Week 3: Greedy Algorithms</h2>
+            <div class="concept-body">
+                <div class="week-card" data-week="3">
+                    <div class="week-header">
+                        <h3>Unit 3 — Greedy, Knapsack, Huffman, MST, Dijkstra</h3>
+                        <span class="week-unit">Estimated: 18 hours</span>
+                    </div>
+                    <div class="day-grid">
+                        <div class="day-item">
+                            <div class="day-label">Day 1–2</div>
+                            <div class="day-tasks">
+                                <strong>Greedy Fundamentals + Fractional Knapsack</strong><br>
+                                → Greedy choice property, optimal substructure<br>
+                                → Fractional Knapsack dry run<br>
+                                → Job Sequencing with deadlines
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 3–4</div>
+                            <div class="day-tasks">
+                                <strong>Huffman Coding</strong><br>
+                                → Build Huffman tree step by step<br>
+                                → Encode and decode messages<br>
+                                → Calculate compression ratio
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 5–6</div>
+                            <div class="day-tasks">
+                                <strong>Graph Algorithms</strong><br>
+                                → Prim's & Kruskal's: trace on 6-vertex graph<br>
+                                → Dijkstra's: trace with distance table<br>
+                                → Compare: when to use which
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 7</div>
+                            <div class="day-tasks">
+                                <strong>Review</strong><br>
+                                → "When does greedy fail?" examples<br>
+                                → Activity Selection problem<br>
+                                → Unit 3 quiz + practice problems
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkpoint">
+                    <h4>✅ Week 3 Checkpoint — Can You:</h4>
+                    <ul>
+                        <li>Solve Fractional Knapsack with a dry run table?</li>
+                        <li>Build a Huffman tree and generate codes?</li>
+                        <li>Trace Dijkstra's with a visited set and distance updates?</li>
+                        <li>Explain why Dijkstra fails with negative weights?</li>
+                        <li>Give a counterexample where greedy fails for 0/1 Knapsack?</li>
+                        <li>Compare Prim's vs Kruskal's (when to use which)?</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Week 4 -->
+        <section class="concept-section" id="week4">
+            <h2 class="concept-title"><span class="emoji">4️⃣</span> Week 4: Dynamic Programming</h2>
+            <div class="concept-body">
+                <div class="week-card" data-week="4">
+                    <div class="week-header">
+                        <h3>Unit 4 — DP: Knapsack, LCS, MCM, Floyd-Warshall</h3>
+                        <span class="week-unit">Estimated: 22 hours ⭐ Most important week</span>
+                    </div>
+                    <div class="day-grid">
+                        <div class="day-item">
+                            <div class="day-label">Day 1–2</div>
+                            <div class="day-tasks">
+                                <strong>DP Fundamentals + 0/1 Knapsack</strong><br>
+                                → Memoization vs Tabulation<br>
+                                → 0/1 Knapsack: fill the complete table<br>
+                                → Traceback to find selected items
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 3–4</div>
+                            <div class="day-tasks">
+                                <strong>LCS + Edit Distance</strong><br>
+                                → Fill LCS table for 2 strings<br>
+                                → Reconstruct actual subsequence<br>
+                                → Edit distance variation
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 5</div>
+                            <div class="day-tasks">
+                                <strong>Matrix Chain Multiplication</strong><br>
+                                → Understand diagonal filling<br>
+                                → Dry run with 4 matrices<br>
+                                → Find optimal parenthesization
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 6</div>
+                            <div class="day-tasks">
+                                <strong>Floyd-Warshall + Bellman-Ford</strong><br>
+                                → Floyd: k-loop must be outermost<br>
+                                → Trace on a 4-vertex graph<br>
+                                → Bellman-Ford with negative edges
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 7</div>
+                            <div class="day-tasks">
+                                <strong>Greedy vs DP Deep Comparison</strong><br>
+                                → When to use Greedy vs DP<br>
+                                → Solve same problem both ways<br>
+                                → Unit 4 quiz + all practice problems
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkpoint">
+                    <h4>✅ Week 4 Checkpoint — Can You:</h4>
+                    <ul>
+                        <li>Fill a 0/1 Knapsack DP table from scratch?</li>
+                        <li>Trace LCS table and reconstruct the subsequence?</li>
+                        <li>Solve MCM with diagonal filling and find parenthesization?</li>
+                        <li>Run Floyd-Warshall on a 4-vertex graph?</li>
+                        <li>Write the DP recurrence for any DP problem you've seen?</li>
+                        <li>Explain why O(nW) is pseudo-polynomial?</li>
+                        <li>Clearly articulate Greedy vs DP differences?</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Week 5 -->
+        <section class="concept-section" id="week5">
+            <h2 class="concept-title"><span class="emoji">5️⃣</span> Week 5: Backtracking & Branch and Bound</h2>
+            <div class="concept-body">
+                <div class="week-card" data-week="5">
+                    <div class="week-header">
+                        <h3>Unit 5 — N-Queens, Subsets, Coloring, B&B</h3>
+                        <span class="week-unit">Estimated: 15 hours</span>
+                    </div>
+                    <div class="day-grid">
+                        <div class="day-item">
+                            <div class="day-label">Day 1–2</div>
+                            <div class="day-tasks">
+                                <strong>Backtracking Fundamentals</strong><br>
+                                → State-space tree concept<br>
+                                → N-Queens: draw 4-Queens tree<br>
+                                → Sum of Subsets with pruning
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 3–4</div>
+                            <div class="day-tasks">
+                                <strong>Graph Problems</strong><br>
+                                → Graph Coloring (m-coloring)<br>
+                                → Hamiltonian Cycle<br>
+                                → Practice drawing state-space trees
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 5–6</div>
+                            <div class="day-tasks">
+                                <strong>Branch and Bound</strong><br>
+                                → B&B for 0/1 Knapsack<br>
+                                → B&B for TSP (reduced cost matrix)<br>
+                                → FIFO vs LIFO vs Least Cost
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 7</div>
+                            <div class="day-tasks">
+                                <strong>Review</strong><br>
+                                → Backtracking vs B&B comparison<br>
+                                → When to use which<br>
+                                → Unit 5 quiz + practice problems
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkpoint">
+                    <h4>✅ Week 5 Checkpoint — Can You:</h4>
+                    <ul>
+                        <li>Draw the complete 4-Queens state-space tree?</li>
+                        <li>Show pruning in Sum of Subsets with specific conditions?</li>
+                        <li>Distinguish Backtracking (DFS + feasibility) from B&B (bounds)?</li>
+                        <li>Explain the bounding function for B&B Knapsack?</li>
+                        <li>Trace B&B for TSP on a 4-city graph?</li>
+                        <li>Name 3 search strategies for B&B?</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Week 6 -->
+        <section class="concept-section" id="week6">
+            <h2 class="concept-title"><span class="emoji">6️⃣</span> Week 6: Full Revision</h2>
+            <div class="concept-body">
+                <div class="week-card" data-week="6">
+                    <div class="week-header">
+                        <h3>All Units — Integration & Comparison</h3>
+                        <span class="week-unit">Estimated: 20 hours</span>
+                    </div>
+                    <div class="day-grid">
+                        <div class="day-item">
+                            <div class="day-label">Day 1</div>
+                            <div class="day-tasks">
+                                <strong>Review Unit 1 + Unit 2</strong><br>
+                                → Re-solve all Master Theorem problems<br>
+                                → Dry run Binary/Merge/Quick Sort
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 2</div>
+                            <div class="day-tasks">
+                                <strong>Review Unit 3</strong><br>
+                                → Redo Huffman, Dijkstra traces<br>
+                                → Re-derive Fractional Knapsack<br>
+                                → Know ALL greedy failure examples
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 3–4</div>
+                            <div class="day-tasks">
+                                <strong>Review Unit 4 (DP — spend extra time!)</strong><br>
+                                → Re-fill ALL DP tables from scratch<br>
+                                → Practice MCM on new input<br>
+                                → Review Floyd vs Dijkstra vs BF
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 5</div>
+                            <div class="day-tasks">
+                                <strong>Review Unit 5</strong><br>
+                                → Re-draw N-Queens tree<br>
+                                → Practice B&B TSP bounding<br>
+                                → Review all comparison tables
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 6–7</div>
+                            <div class="day-tasks">
+                                <strong>Cross-Unit Comparisons</strong><br>
+                                → Study the Algorithms page thoroughly<br>
+                                → Make your own cheat sheet<br>
+                                → Paradigm identification quiz
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Week 7 -->
+        <section class="concept-section" id="week7">
+            <h2 class="concept-title"><span class="emoji">7️⃣</span> Week 7: Mock Exams & Final Polish</h2>
+            <div class="concept-body">
+                <div class="week-card" data-week="7">
+                    <div class="week-header">
+                        <h3>Exam Simulation — Full Papers Under Time Pressure</h3>
+                        <span class="week-unit">Estimated: 25 hours ⭐ Critical week</span>
+                    </div>
+                    <div class="day-grid">
+                        <div class="day-item">
+                            <div class="day-label">Day 1–2</div>
+                            <div class="day-tasks">
+                                <strong>Mock Exam 1 (Full syllabus)</strong><br>
+                                → Attempt under 3-hour time limit<br>
+                                → Review answers, identify weak spots<br>
+                                → Re-study weak topics
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 3–4</div>
+                            <div class="day-tasks">
+                                <strong>Mock Exam 2 + Targeted Revision</strong><br>
+                                → Focus on previously weak areas<br>
+                                → Practice scenario-based questions<br>
+                                → Solve all Advanced practice problems
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 5–6</div>
+                            <div class="day-tasks">
+                                <strong>Final Review</strong><br>
+                                → Review cheat sheet & complexity table<br>
+                                → Flash-card blitz (all formulas)<br>
+                                → Re-read all "Exam Traps" sections
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <div class="day-label">Day 7</div>
+                            <div class="day-tasks">
+                                <strong>Light Review + Rest</strong><br>
+                                → Quick scan of key diagrams and tables<br>
+                                → NO new topics<br>
+                                → Rest well before the exam! 😴
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Revision Strategy -->
+        <section class="concept-section" id="revision">
+            <h2 class="concept-title"><span class="emoji">🔁</span> Revision Strategy</h2>
+            <div class="concept-body">
+                <div class="revision-strategy">
+                    <div class="revision-card">
+                        <div class="rev-icon">🃏</div>
+                        <h4>Flash Cards</h4>
+                        <p>Create cards for every formula, recurrence, and complexity. Review daily for 10 minutes. Use the Leitner system (move mastered cards to less frequent review).</p>
+                    </div>
+                    <div class="revision-card">
+                        <div class="rev-icon">📝</div>
+                        <h4>Active Recall</h4>
+                        <p>Don't re-read notes — close the book and try to write the algorithm from memory. If you get stuck, peek and try again. This is 3x more effective than passive reading.</p>
+                    </div>
+                    <div class="revision-card">
+                        <div class="rev-icon">⏰</div>
+                        <h4>Spaced Repetition</h4>
+                        <p>Review each unit on this schedule: Day 1 (learn) → Day 3 (review) → Day 7 (review) → Day 14 (final review). Each review is shorter but reinforces long-term memory.</p>
+                    </div>
+                    <div class="revision-card">
+                        <div class="rev-icon">🏃</div>
+                        <h4>Dry Run Practice</h4>
+                        <p>The #1 exam skill: trace algorithms by hand. Every day, dry run at least one algorithm on paper. Use different inputs each time — don't memorize specific examples.</p>
+                    </div>
+                    <div class="revision-card">
+                        <div class="rev-icon">🎯</div>
+                        <h4>Teach Someone</h4>
+                        <p>Explain a concept to a friend (or an imaginary student). If you can teach it clearly, you truly understand it. Struggling to explain? That's where your gap is!</p>
+                    </div>
+                    <div class="revision-card">
+                        <div class="rev-icon">📊</div>
+                        <h4>Comparison Tables</h4>
+                        <p>Create your own comparison tables (don't copy — create from memory). Compare: Merge vs Quick, Greedy vs DP, Backtracking vs B&B. This reinforces understanding.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exam Day Strategy -->
+        <section class="concept-section" id="exam-tips">
+            <h2 class="concept-title"><span class="emoji">🏆</span> Exam Day Strategy</h2>
+            <div class="concept-body">
+                <div class="exam-tips-grid">
+                    <div class="exam-tip">
+                        <span class="tip-num">1</span>
+                        <h4>Read All Questions First</h4>
+                        <p>Spend 5 minutes reading the entire paper. Identify easy questions you're confident about. Start with those to build momentum and secure marks.</p>
+                    </div>
+                    <div class="exam-tip">
+                        <span class="tip-num">2</span>
+                        <h4>Show Your Work</h4>
+                        <p>In DAA, partial marks matter! Always show: the recurrence/formula, the table/tree, each step of the dry run, and the final answer. Even wrong answers with correct method get credit.</p>
+                    </div>
+                    <div class="exam-tip">
+                        <span class="tip-num">3</span>
+                        <h4>Draw Diagrams</h4>
+                        <p>A well-drawn recursion tree, state-space tree, or graph with labeled edges grabs marks. Examiners love visual clarity. Label everything — vertices, edges, costs.</p>
+                    </div>
+                    <div class="exam-tip">
+                        <span class="tip-num">4</span>
+                        <h4>State the Complexity</h4>
+                        <p>Even if not explicitly asked, always mention the time and space complexity of your solution. It shows deep understanding and often carries marks.</p>
+                    </div>
+                    <div class="exam-tip">
+                        <span class="tip-num">5</span>
+                        <h4>Compare When Asked</h4>
+                        <p>For "compare X and Y" questions, use a table with rows: Approach, Time, Space, Stability, When to Use, Pros, Cons. Structured answers score highest.</p>
+                    </div>
+                    <div class="exam-tip">
+                        <span class="tip-num">6</span>
+                        <h4>Time Management</h4>
+                        <p>Rule of thumb: 1 mark ≈ 1–1.5 minutes. A 10-mark question = 10–15 minutes max. If stuck for more than 5 minutes, move on and return later.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Recall Timeline -->
+        <section class="concept-section" id="quick-recall">
+            <h2 class="concept-title"><span class="emoji">⚡</span> Last-Minute Quick Recall</h2>
+            <div class="concept-body">
+                <div class="info-box technical">
+                    <span class="info-box-label">⚙️ The 15-Minute Revision Sheet</span>
+                    <p>Glance at this before walking into the exam hall:</p>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h4>Master Theorem: T(n) = aT(n/b) + O(n^d)</h4>
+                            <p>d < log_b(a) → Case 1: Θ(n^log_b a) | d = log_b(a) → Case 2: Θ(n^d log n) | d > log_b(a) → Case 3: Θ(n^d)</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>Merge Sort: Θ(n log n) always | Quick Sort: Θ(n log n) avg, Θ(n²) worst</h4>
+                            <p>Merge is stable + O(n) space | Quick is in-place + unstable</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>Greedy = local optimal → only works with greedy choice property</h4>
+                            <p>Works: Fractional Knapsack, Huffman, Dijkstra(+), MST | Fails: 0/1 Knapsack, TSP</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>DP = overlapping subproblems + optimal substructure → always optimal</h4>
+                            <p>Knapsack: O(nW) | LCS: O(mn) | MCM: O(n³) | Floyd: O(V³) k-loop outermost!</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>Backtracking = DFS + prune infeasible | B&B = prune by bound</h4>
+                            <p>BT: satisfaction (N-Queens) | B&B: optimization (TSP, Knapsack) | FIFO/LIFO/LC strategies</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>Dijkstra fails: negative edges | Floyd handles them (not negative cycles)</h4>
+                            <p>Use Bellman-Ford: O(VE) for negative edges + cycle detection</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>DAA Mastery Hub — Built for exam success 🎯</p></div></div></footer>
+    <script src="js/main.js"></script>
+    <script>
+        // Pomodoro Timer
+        let pomodoroInterval = null;
+        let pomodoroSeconds = 25 * 60;
+        let pomodoroRunning = false;
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(pomodoroSeconds / 60);
+            const secs = pomodoroSeconds % 60;
+            document.getElementById('timerDisplay').textContent = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function startPomodoro() {
+            if (pomodoroRunning) return;
+            pomodoroRunning = true;
+            document.getElementById('startTimer').classList.add('active');
+            document.getElementById('pauseTimer').classList.remove('active');
+            pomodoroInterval = setInterval(() => {
+                if (pomodoroSeconds <= 0) {
+                    clearInterval(pomodoroInterval);
+                    pomodoroRunning = false;
+                    document.getElementById('timerDisplay').textContent = '00:00';
+                    document.getElementById('startTimer').classList.remove('active');
+                    // Alert
+                    if (Notification.permission === 'granted') {
+                        new Notification('⏰ Pomodoro Complete!', { body: 'Take a 5-minute break.' });
+                    }
+                    alert('⏰ Time\'s up! Take a break.');
+                    return;
+                }
+                pomodoroSeconds--;
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function pausePomodoro() {
+            clearInterval(pomodoroInterval);
+            pomodoroRunning = false;
+            document.getElementById('startTimer').classList.remove('active');
+            document.getElementById('pauseTimer').classList.add('active');
+        }
+
+        function resetPomodoro() {
+            clearInterval(pomodoroInterval);
+            pomodoroRunning = false;
+            pomodoroSeconds = 25 * 60;
+            updateTimerDisplay();
+            document.getElementById('startTimer').classList.remove('active');
+            document.getElementById('pauseTimer').classList.remove('active');
+        }
+
+        function setPomodoro(mins) {
+            clearInterval(pomodoroInterval);
+            pomodoroRunning = false;
+            pomodoroSeconds = mins * 60;
+            updateTimerDisplay();
+            document.getElementById('startTimer').classList.remove('active');
+            document.getElementById('pauseTimer').classList.remove('active');
+        }
+
+        // Request notification permission
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+    </script>
+</body>
+</html>

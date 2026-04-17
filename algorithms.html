@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Comparisons & Deep Dives — DAA Mastery Hub</title>
+    <meta name="description" content="Compare algorithms side by side: Merge vs Quick Sort, Greedy vs DP, Backtracking vs Branch & Bound. Complexity analysis and when to use which.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/units.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><span class="logo-icon">⟨/⟩</span><span class="logo-text">DAA <span class="accent">Mastery</span></span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">Units <span class="arrow">▾</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="units/unit1.html">Unit 1: Foundations</a></li>
+                        <li><a href="units/unit2.html">Unit 2: Divide & Conquer</a></li>
+                        <li><a href="units/unit3.html">Unit 3: Greedy Algorithms</a></li>
+                        <li><a href="units/unit4.html">Unit 4: Dynamic Programming</a></li>
+                        <li><a href="units/unit5.html">Unit 5: Backtracking & B&B</a></li>
+                    </ul>
+                </li>
+                <li><a href="algorithms.html" class="active">Algorithms</a></li>
+                <li><a href="project.html">Project</a></li>
+                <li><a href="practice.html">Practice</a></li>
+                <li><a href="studyplan.html">Study Plan</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <section class="unit-hero">
+        <div class="container">
+            <span class="unit-badge">Deep Dives</span>
+            <h1>Algorithm <span class="gradient-text">Comparisons</span></h1>
+            <p class="unit-desc">Head-to-head comparisons, complexity analysis across all cases, and guidance on when to use which algorithm paradigm.</p>
+        </div>
+    </section>
+
+    <div class="unit-content-wrapper">
+
+        <!-- Paradigm Comparison -->
+        <section class="concept-section" id="paradigm-comparison">
+            <h2 class="concept-title"><span class="emoji">🗺️</span> The Five Algorithmic Paradigms</h2>
+            <div class="concept-body">
+                <div class="info-box technical">
+                    <span class="info-box-label">⚙️ When to Use Which Paradigm</span>
+                    <div class="dry-run">
+                        <table>
+                            <thead><tr><th>Paradigm</th><th>Key Signal</th><th>Subproblems</th><th>Examples</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Divide & Conquer</strong></td><td>Problem can be split into independent parts</td><td>Independent, non-overlapping</td><td>Merge Sort, Binary Search, Strassen's</td></tr>
+                                <tr><td><strong>Greedy</strong></td><td>Local optimal = global optimal</td><td>One subproblem after each choice</td><td>Huffman, Dijkstra, Fractional Knapsack</td></tr>
+                                <tr><td><strong>Dynamic Programming</strong></td><td>Overlapping subproblems + optimal substructure</td><td>Many overlapping subproblems</td><td>0/1 Knapsack, LCS, Floyd-Warshall</td></tr>
+                                <tr><td><strong>Backtracking</strong></td><td>Find ANY valid solution (satisfaction)</td><td>State-space tree with pruning</td><td>N-Queens, Sudoku, Graph Coloring</td></tr>
+                                <tr><td><strong>Branch & Bound</strong></td><td>Find BEST solution (optimization) + bounds</td><td>State-space tree with bounds</td><td>TSP, 0/1 Knapsack, Job Assignment</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Master Comparison Table -->
+        <section class="concept-section" id="master-table">
+            <h2 class="concept-title"><span class="emoji">📊</span> Master Algorithm Comparison Table</h2>
+            <div class="concept-body">
+                <div class="info-box technical">
+                    <span class="info-box-label">⚙️ All Algorithms at a Glance</span>
+                    <div class="dry-run">
+                        <table>
+                            <thead><tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable?</th><th>Paradigm</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Binary Search</strong></td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1)</td><td>—</td><td>D&C</td></tr>
+                                <tr><td><strong>Merge Sort</strong></td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>✅</td><td>D&C</td></tr>
+                                <tr><td><strong>Quick Sort</strong></td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>❌</td><td>D&C</td></tr>
+                                <tr><td><strong>Strassen's</strong></td><td>—</td><td>O(n^2.81)</td><td>O(n^2.81)</td><td>O(n²)</td><td>—</td><td>D&C</td></tr>
+                                <tr><td><strong>Fractional Knapsack</strong></td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>—</td><td>Greedy</td></tr>
+                                <tr><td><strong>Huffman Coding</strong></td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>—</td><td>Greedy</td></tr>
+                                <tr><td><strong>Dijkstra's</strong></td><td>O((V+E)log V)</td><td>O((V+E)log V)</td><td>O(V²)</td><td>O(V)</td><td>—</td><td>Greedy</td></tr>
+                                <tr><td><strong>Prim's</strong></td><td>O(E log V)</td><td>O(E log V)</td><td>O(V²)</td><td>O(V)</td><td>—</td><td>Greedy</td></tr>
+                                <tr><td><strong>Kruskal's</strong></td><td>O(E log E)</td><td>O(E log E)</td><td>O(E log E)</td><td>O(V)</td><td>—</td><td>Greedy</td></tr>
+                                <tr><td><strong>0/1 Knapsack</strong></td><td>O(nW)</td><td>O(nW)</td><td>O(nW)</td><td>O(nW)</td><td>—</td><td>DP</td></tr>
+                                <tr><td><strong>LCS</strong></td><td>O(mn)</td><td>O(mn)</td><td>O(mn)</td><td>O(mn)</td><td>—</td><td>DP</td></tr>
+                                <tr><td><strong>MCM</strong></td><td>O(n³)</td><td>O(n³)</td><td>O(n³)</td><td>O(n²)</td><td>—</td><td>DP</td></tr>
+                                <tr><td><strong>Floyd-Warshall</strong></td><td>O(V³)</td><td>O(V³)</td><td>O(V³)</td><td>O(V²)</td><td>—</td><td>DP</td></tr>
+                                <tr><td><strong>Bellman-Ford</strong></td><td>O(VE)</td><td>O(VE)</td><td>O(VE)</td><td>O(V)</td><td>—</td><td>DP</td></tr>
+                                <tr><td><strong>N-Queens</strong></td><td>—</td><td>—</td><td>O(n!)</td><td>O(n)</td><td>—</td><td>Backtracking</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sorting Decision Guide -->
+        <section class="concept-section" id="sorting-decision">
+            <h2 class="concept-title"><span class="emoji">🧭</span> Sorting Algorithm Decision Guide</h2>
+            <div class="concept-body">
+                <div class="info-box example">
+                    <span class="info-box-label">📝 Which Sort to Use?</span>
+                    <div class="step-list">
+                        <div class="step-item">
+                            <h4>Need stability? → Merge Sort</h4>
+                            <p>Equal elements keep their relative order. Essential for multi-key sorting.</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Need in-place + fast average? → Quick Sort</h4>
+                            <p>Best practical performance. Use randomized pivot to avoid worst case.</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Data on disk (external)? → Merge Sort</h4>
+                            <p>Sequential access pattern works well with disk I/O.</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Need guaranteed O(n log n)? → Merge Sort or Heap Sort</h4>
+                            <p>Quick Sort's O(n²) worst case might be unacceptable in safety-critical systems.</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Small array? → Insertion Sort</h4>
+                            <p>O(n²) but with tiny constant factors. Many implementations switch to this for small subarrays.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shortest Path Decision -->
+        <section class="concept-section" id="shortest-path-decision">
+            <h2 class="concept-title"><span class="emoji">🛣️</span> Shortest Path Algorithm Decision Guide</h2>
+            <div class="concept-body">
+                <div class="info-box technical">
+                    <span class="info-box-label">⚙️ Choose the Right Algorithm</span>
+                    <div class="dry-run">
+                        <table>
+                            <thead><tr><th>Scenario</th><th>Algorithm</th><th>Complexity</th><th>Why</th></tr></thead>
+                            <tbody>
+                                <tr><td>Single source, non-negative weights</td><td><strong>Dijkstra</strong></td><td>O((V+E) log V)</td><td>Fastest for this case</td></tr>
+                                <tr><td>Single source, negative weights allowed</td><td><strong>Bellman-Ford</strong></td><td>O(VE)</td><td>Handles negative weights, detects negative cycles</td></tr>
+                                <tr><td>All pairs shortest paths</td><td><strong>Floyd-Warshall</strong></td><td>O(V³)</td><td>Simple, handles negative weights</td></tr>
+                                <tr><td>All pairs, sparse graph</td><td><strong>Dijkstra × V</strong></td><td>O(V(V+E) log V)</td><td>Better than Floyd for sparse graphs</td></tr>
+                                <tr><td>Unweighted graph</td><td><strong>BFS</strong></td><td>O(V+E)</td><td>Simplest and fastest</td></tr>
+                                <tr><td>DAG (directed acyclic)</td><td><strong>Topological Sort + Relax</strong></td><td>O(V+E)</td><td>Linear time! Exploit the DAG structure</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Knapsack Decision -->
+        <section class="concept-section" id="knapsack-decision">
+            <h2 class="concept-title"><span class="emoji">🎒</span> Knapsack Problem — Three Approaches</h2>
+            <div class="concept-body">
+                <div class="info-box technical">
+                    <span class="info-box-label">⚙️ Same Problem, Three Paradigms</span>
+                    <div class="dry-run">
+                        <table>
+                            <thead><tr><th>Variant</th><th>Paradigm</th><th>Complexity</th><th>Key Idea</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Fractional</strong></td><td>Greedy</td><td>O(n log n)</td><td>Sort by value/weight ratio, take greedily</td></tr>
+                                <tr><td><strong>0/1</strong></td><td>DP</td><td>O(nW)</td><td>dp[i][w] = max(include, exclude)</td></tr>
+                                <tr><td><strong>0/1</strong></td><td>Branch & Bound</td><td>Exponential (pruned)</td><td>Use fractional bound to prune branches</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <span class="tip-icon">💡</span>
+                    <p><strong>Exam favorite:</strong> "Why can't greedy solve 0/1 Knapsack?" Answer: Items with the best ratio might not fit together optimally. Example: Capacity=6, items (5kg, $10), (3kg, $7), (3kg, $7). Greedy picks the $10 item (ratio 2.0), total=$10. Optimal: two $7 items, total=$14.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recurrence Cheat Sheet -->
+        <section class="concept-section" id="recurrence-cheat">
+            <h2 class="concept-title"><span class="emoji">🔄</span> Recurrence Relations Cheat Sheet</h2>
+            <div class="concept-body">
+                <div class="info-box technical">
+                    <span class="info-box-label">⚙️ Common Recurrences & Their Solutions</span>
+                    <div class="dry-run">
+                        <table>
+                            <thead><tr><th>Recurrence</th><th>Algorithm</th><th>Solution</th><th>Method</th></tr></thead>
+                            <tbody>
+                                <tr><td>T(n) = T(n/2) + O(1)</td><td>Binary Search</td><td>O(log n)</td><td>Master: Case 2</td></tr>
+                                <tr><td>T(n) = 2T(n/2) + O(n)</td><td>Merge Sort</td><td>O(n log n)</td><td>Master: Case 2</td></tr>
+                                <tr><td>T(n) = 2T(n/2) + O(1)</td><td>—</td><td>O(n)</td><td>Master: Case 1</td></tr>
+                                <tr><td>T(n) = T(n-1) + O(n)</td><td>Selection Sort</td><td>O(n²)</td><td>Recursion tree</td></tr>
+                                <tr><td>T(n) = T(n-1) + O(1)</td><td>Linear Search</td><td>O(n)</td><td>Recursion tree</td></tr>
+                                <tr><td>T(n) = 2T(n-1) + O(1)</td><td>Fibonacci (naive)</td><td>O(2ⁿ)</td><td>Recursion tree</td></tr>
+                                <tr><td>T(n) = 7T(n/2) + O(n²)</td><td>Strassen's</td><td>O(n^2.81)</td><td>Master: Case 1</td></tr>
+                                <tr><td>T(n) = 4T(n/2) + O(n²)</td><td>—</td><td>O(n² log n)</td><td>Master: Case 2</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>DAA Mastery Hub — Built for exam success 🎯</p></div></div></footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

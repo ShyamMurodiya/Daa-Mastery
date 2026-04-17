@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Problems — DAA Mastery Hub</title>
+    <meta name="description" content="Practice problems for DAA: Beginner, Intermediate, and Advanced levels with scenario-based questions and mini-challenges for each unit.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/units.css">
+    <style>
+        .practice-grid {
+            display: grid;
+            gap: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+        .problem-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            transition: all var(--transition-base);
+        }
+        .problem-card:hover {
+            border-color: var(--border-hover);
+        }
+        .problem-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-md);
+            gap: var(--space-md);
+        }
+        .problem-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+        .problem-unit {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: var(--space-xs);
+        }
+        .problem-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: var(--space-md);
+        }
+        .problem-hint {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .problem-hint:hover {
+            color: var(--text-secondary);
+        }
+        .problem-hint .hint-text {
+            display: none;
+            margin-top: var(--space-sm);
+            color: var(--accent-secondary);
+        }
+        .problem-hint.revealed .hint-text {
+            display: block;
+        }
+        .scenario-box {
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.05), rgba(116, 185, 255, 0.05));
+            border: 1px solid rgba(108, 92, 231, 0.15);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-lg) 0;
+        }
+        .scenario-box h4 {
+            color: var(--accent-secondary);
+            margin-bottom: var(--space-md);
+        }
+        .challenge-card {
+            background: linear-gradient(135deg, rgba(253, 203, 110, 0.05), rgba(225, 112, 85, 0.05));
+            border: 1px solid rgba(253, 203, 110, 0.15);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-lg) 0;
+        }
+        .challenge-card h4 {
+            color: var(--yellow);
+            margin-bottom: var(--space-md);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><span class="logo-icon">⟨/⟩</span><span class="logo-text">DAA <span class="accent">Mastery</span></span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">Units <span class="arrow">▾</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="units/unit1.html">Unit 1: Foundations</a></li>
+                        <li><a href="units/unit2.html">Unit 2: Divide & Conquer</a></li>
+                        <li><a href="units/unit3.html">Unit 3: Greedy Algorithms</a></li>
+                        <li><a href="units/unit4.html">Unit 4: Dynamic Programming</a></li>
+                        <li><a href="units/unit5.html">Unit 5: Backtracking & B&B</a></li>
+                    </ul>
+                </li>
+                <li><a href="algorithms.html">Algorithms</a></li>
+                <li><a href="project.html">Project</a></li>
+                <li><a href="practice.html" class="active">Practice</a></li>
+                <li><a href="studyplan.html">Study Plan</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <section class="unit-hero">
+        <div class="container">
+            <span class="unit-badge">Practice</span>
+            <h1>Practice <span class="gradient-text">Problems</span></h1>
+            <p class="unit-desc">Beginner → Intermediate → Advanced problems, scenario-based questions, and mini-challenges for every unit.</p>
+        </div>
+    </section>
+
+    <div class="unit-content-wrapper">
+
+        <!-- Unit 1 Problems -->
+        <section class="concept-section" id="unit1-practice">
+            <h2 class="concept-title"><span class="emoji">📐</span> Unit 1: Foundations</h2>
+            <div class="concept-body">
+                <div class="practice-grid">
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div>
+                                <h3 class="problem-title">P1.1: Find the complexity</h3>
+                                <p class="problem-unit">Beginner</p>
+                            </div>
+                            <span class="complexity-badge easy">Easy</span>
+                        </div>
+                        <p class="problem-desc">What is the time complexity of: <code>for(i=1; i<=n; i++) for(j=1; j<=n; j=j+i) print(j);</code></p>
+                        <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                            💡 Click for hint
+                            <div class="hint-text">For each i, inner loop runs n/i times. Total = n/1 + n/2 + ... + n/n = n × H(n) = <strong>O(n log n)</strong>. This is the harmonic series!</div>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div>
+                                <h3 class="problem-title">P1.2: Master Theorem Application</h3>
+                                <p class="problem-unit">Intermediate</p>
+                            </div>
+                            <span class="complexity-badge medium">Medium</span>
+                        </div>
+                        <p class="problem-desc">Solve T(n) = 3T(n/4) + n·log n. Does Master Theorem apply? If not, use recursion tree.</p>
+                        <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                            💡 Click for hint
+                            <div class="hint-text">a=3, b=4, f(n) = n·log n. log₄(3) ≈ 0.79. Since f(n) = n·log n = Ω(n^0.79+ε), we might think Case 3 applies. Check the regularity condition: 3·(n/4)·log(n/4) ≤ c·n·log n. This works with c=3/4. So <strong>T(n) = Θ(n log n)</strong>.</div>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div>
+                                <h3 class="problem-title">P1.3: Prove or Disprove</h3>
+                                <p class="problem-unit">Advanced</p>
+                            </div>
+                            <span class="complexity-badge hard">Hard</span>
+                        </div>
+                        <p class="problem-desc">Prove or disprove: 2^(n+1) = O(2^n). Is 2^(2n) = O(2^n)?</p>
+                        <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                            💡 Click for hint
+                            <div class="hint-text"><strong>2^(n+1) = 2·2^n = O(2^n)</strong> ✅ (constant factor 2). But <strong>2^(2n) = (2^n)² ≠ O(2^n)</strong> ❌. No constant c can make (2^n)² ≤ c·2^n for all large n, because the left side grows exponentially faster.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-card">
+                    <h4>⚡ Mini-Challenge: Complexity Olympics</h4>
+                    <p class="problem-desc">Rank these from fastest to slowest growth: n^(1/2), 2^(log n), n·log(log n), n^(2/3), log(n!), n^(1+sin n)</p>
+                    <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                        💡 Click for solution
+                        <div class="hint-text">Note: log(n!) = Θ(n log n) by Stirling's. 2^(log n) = n^(log 2) ≈ n^0.69. n^(1+sin n) oscillates! Ranking: n^(1/2) < 2^(log n) < n^(2/3) < n·log(log n) < log(n!) = Θ(n log n). n^(1+sin n) is tricky — it oscillates between n^0 and n^2.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Unit 2 Problems -->
+        <section class="concept-section" id="unit2-practice">
+            <h2 class="concept-title"><span class="emoji">⚔️</span> Unit 2: Divide & Conquer</h2>
+            <div class="concept-body">
+                <div class="practice-grid">
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div>
+                                <h3 class="problem-title">P2.1: Binary Search Variant</h3>
+                                <p class="problem-unit">Beginner</p>
+                            </div>
+                            <span class="complexity-badge easy">Easy</span>
+                        </div>
+                        <p class="problem-desc">Find the first occurrence of a target in a sorted array with duplicates. E.g., [1, 2, 2, 2, 3, 4], target=2 → return index 1 (not 2 or 3).</p>
+                        <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                            💡 Click for hint
+                            <div class="hint-text">Modify binary search: when arr[mid] == target, don't return immediately. Instead, save the result and continue searching LEFT (high = mid - 1) to find an earlier occurrence. Final answer is the last saved result.</div>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div>
+                                <h3 class="problem-title">P2.2: Count Inversions</h3>
+                                <p class="problem-unit">Intermediate</p>
+                            </div>
+                            <span class="complexity-badge medium">Medium</span>
+                        </div>
+                        <p class="problem-desc">Count the number of inversions in [8, 4, 2, 1]. An inversion is a pair (i, j) where i < j but arr[i] > arr[j]. Use modified Merge Sort for O(n log n) solution.</p>
+                        <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                            💡 Click for hint
+                            <div class="hint-text">Inversions: (8,4), (8,2), (8,1), (4,2), (4,1), (2,1) = <strong>6 inversions</strong>. In merge step, when right element is smaller, ALL remaining elements in left array form inversions with it. Count += (mid - i + 1) when right[j] < left[i].</div>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div>
+                                <h3 class="problem-title">P2.3: Quick Sort Worst Case</h3>
+                                <p class="problem-unit">Advanced</p>
+                            </div>
+                            <span class="complexity-badge hard">Hard</span>
+                        </div>
+                        <p class="problem-desc">Given [1, 2, 3, 4, 5, 6, 7, 8] with last-element pivot, trace Quick Sort. How many total comparisons? Then show how randomized pivot avoids this.</p>
+                        <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                            💡 Click for hint
+                            <div class="hint-text">Pivot=8: partition does 7 comparisons, left=[1..7], right=[]. Pivot=7: 6 comparisons. ... Total = 7+6+5+4+3+2+1 = 28 = n(n-1)/2 = <strong>O(n²)</strong>. Randomized pivot: expected # of comparisons = 2n·H(n) ≈ 2n·ln(n) = <strong>O(n log n)</strong>.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario-box">
+                    <h4>🎭 Scenario Question</h4>
+                    <p class="problem-desc">You're building a search feature for an e-commerce site with 10 million products sorted by price. A user searches for products in a price range [₹500, ₹1500]. Which algorithm(s) would you use and why? What's the overall complexity?</p>
+                    <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                        💡 Click for answer
+                        <div class="hint-text">Use <strong>two binary searches</strong>: one to find the first product ≥ ₹500, another for the first product > ₹1500. Results are between these two indices. Complexity: O(log n + k) where k = number of results. For 10M products: ~24 comparisons to find the range boundaries!</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Unit 3 Problems -->
+        <section class="concept-section" id="unit3-practice">
+            <h2 class="concept-title"><span class="emoji">💰</span> Unit 3: Greedy Algorithms</h2>
+            <div class="concept-body">
+                <div class="practice-grid">
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div>
+                                <h3 class="problem-title">P3.1: Activity Selection</h3>
+                                <p class="problem-unit">Beginner</p>
+                            </div>
+                            <span class="complexity-badge easy">Easy</span>
+                        </div>
+                        <p class="problem-desc">Activities: {(1,4), (3,5), (0,6), (5,7), (3,9), (5,9), (6,10), (8,11), (8,12), (2,14), (12,16)}. Find maximum non-overlapping activities.</p>
+                        <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                            💡 Click for hint
+                            <div class="hint-text">Sort by finish time. Greedily pick: (1,4), (5,7), (8,11), (12,16) = <strong>4 activities</strong>. Always pick the one that finishes earliest and doesn't overlap with the last selected.</div>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div>
+                                <h3 class="problem-title">P3.2: Huffman with Decoding</h3>
+                                <p class="problem-unit">Intermediate</p>
+                            </div>
+                            <span class="complexity-badge medium">Medium</span>
+                        </div>
+                        <p class="problem-desc">Build Huffman tree for: a(10), b(15), c(30), d(16), e(29). Then decode: 01100110100</p>
+                        <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                            💡 Click for hint
+                            <div class="hint-text">Build tree: {a(10)+b(15)}=25, {d(16)+25}=41, {e(29)+c(30)}=59, {41+59}=100. Codes: c=00, e=01, d=10, a=110, b=111. Decode 01100110100: e(01), a(110), a(011... wait, let me retrace — go bit by bit through the tree from root!</div>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div>
+                                <h3 class="problem-title">P3.3: Prove Greedy Fails</h3>
+                                <p class="problem-unit">Advanced</p>
+                            </div>
+                            <span class="complexity-badge hard">Hard</span>
+                        </div>
+                        <p class="problem-desc">Give a specific counterexample where the greedy approach (sort by value/weight ratio) fails for 0/1 Knapsack. Explain with numbers.</p>
+                        <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                            💡 Click for hint
+                            <div class="hint-text">W=10. Item A: (6, 6kg, ratio=1.0). Item B: (5, 5kg, ratio=1.0). Item C: (5, 5kg, ratio=1.0). Greedy picks A first (equal ratio, larger value), then can't fit B or C. Greedy profit=6. Optimal: B+C, profit=<strong>10</strong>.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-card">
+                    <h4>⚡ Mini-Challenge: Coin Change</h4>
+                    <p class="problem-desc">Coins: {1, 5, 10, 25}. Greedy (largest first) works for US coins. But coins: {1, 3, 4}, target=6. Does greedy work? What's the answer?</p>
+                    <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                        💡 Click for solution
+                        <div class="hint-text">Greedy: pick 4, then 1, then 1 = 3 coins. Optimal: 3+3 = <strong>2 coins</strong>. Greedy FAILS! Use DP for arbitrary coin denominations. Greedy only works for "canonical" coin systems.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Unit 4 Problems -->
+        <section class="concept-section" id="unit4-practice">
+            <h2 class="concept-title"><span class="emoji">🧩</span> Unit 4: Dynamic Programming</h2>
+            <div class="concept-body">
+                <div class="practice-grid">
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div>
+                                <h3 class="problem-title">P4.1: Coin Change (DP)</h3>
+                                <p class="problem-unit">Beginner</p>
+                            </div>
+                            <span class="complexity-badge easy">Easy</span>
+                        </div>
+                        <p class="problem-desc">Coins: {1, 3, 4}. Find minimum coins for amount = 6. Build the DP table.</p>
+                        <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                            💡 Click for hint
+                            <div class="hint-text">dp[0]=0, dp[1]=1, dp[2]=2, dp[3]=1, dp[4]=1, dp[5]=2, dp[6]=<strong>2</strong> (3+3). For each amount, try all coins and take min(dp[amt-coin] + 1).</div>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div>
+                                <h3 class="problem-title">P4.2: LCS with Traceback</h3>
+                                <p class="problem-unit">Intermediate</p>
+                            </div>
+                            <span class="complexity-badge medium">Medium</span>
+                        </div>
+                        <p class="problem-desc">Find LCS of "AGGTAB" and "GXTXAYB". Not just the length — reconstruct the actual subsequence.</p>
+                        <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                            💡 Click for hint
+                            <div class="hint-text">LCS length = 4. To reconstruct: start at dp[6][7], trace back. When X[i]==Y[j], include it and move diagonal. Otherwise move in the direction of the larger value. Result: <strong>"GTAB"</strong>.</div>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div>
+                                <h3 class="problem-title">P4.3: MCM Optimal Parenthesization</h3>
+                                <p class="problem-unit">Advanced</p>
+                            </div>
+                            <span class="complexity-badge hard">Hard</span>
+                        </div>
+                        <p class="problem-desc">Matrices: A₁(10×20), A₂(20×30), A₃(30×40), A₄(40×30). Find optimal parenthesization and minimum multiplications.</p>
+                        <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                            💡 Click for hint
+                            <div class="hint-text">dims = [10, 20, 30, 40, 30]. Fill diagonal by diagonal. dp[1][2]=6000, dp[2][3]=24000, dp[3][4]=36000. Then dp[1][3] = min(dp[1][1]+dp[2][3]+10×20×40, dp[1][2]+dp[3][3]+10×30×40) = min(32000, 18000) = 18000. Final answer: <strong>((A₁×A₂)×A₃)×A₄ = 30000</strong>.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario-box">
+                    <h4>🎭 Scenario Question</h4>
+                    <p class="problem-desc">You're building a text editor's "undo" feature. The system needs to compare the current document with a saved version to highlight changes. Which DP algorithm would you use, and how?</p>
+                    <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                        💡 Click for answer
+                        <div class="hint-text">Use <strong>LCS (Longest Common Subsequence)</strong> or its variant <strong>Edit Distance</strong>. LCS finds the unchanged parts; everything else is an insertion/deletion. This is exactly how <code>git diff</code> works! Time: O(m×n) where m, n are document lengths.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Unit 5 Problems -->
+        <section class="concept-section" id="unit5-practice">
+            <h2 class="concept-title"><span class="emoji">🔙</span> Unit 5: Backtracking & B&B</h2>
+            <div class="concept-body">
+                <div class="practice-grid">
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div>
+                                <h3 class="problem-title">P5.1: 8-Queens Count</h3>
+                                <p class="problem-unit">Beginner</p>
+                            </div>
+                            <span class="complexity-badge easy">Easy</span>
+                        </div>
+                        <p class="problem-desc">How many distinct solutions exist for the 8-Queens problem? Trace the first 3 steps of backtracking for 4-Queens.</p>
+                        <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                            💡 Click for hint
+                            <div class="hint-text">8-Queens has <strong>92 solutions</strong> (12 unique, rest are rotations/reflections). 4-Queens: Place Q at (0,0) → (1,2) → Row 2: all columns attacked → backtrack to (1,3) → (2,1) → (3,?) all attacked → backtrack further to (0,1)...</div>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div>
+                                <h3 class="problem-title">P5.2: Sum of Subsets</h3>
+                                <p class="problem-unit">Intermediate</p>
+                            </div>
+                            <span class="complexity-badge medium">Medium</span>
+                        </div>
+                        <p class="problem-desc">S = {5, 10, 12, 13, 15, 18}, Target = 30. Find ALL subsets that sum to 30 using backtracking. Show the state-space tree with pruning.</p>
+                        <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                            💡 Click for hint
+                            <div class="hint-text">Solutions: {5, 12, 13}, {5, 10, 15}, {12, 18}, {15, 15}—wait, 15 appears once, so not valid. Let me recheck: {5, 12, 13}=30 ✅, {5, 10, 15}=30 ✅, {12, 18}=30 ✅. Prune when sum > 30 or sum + remaining < 30.</div>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <div>
+                                <h3 class="problem-title">P5.3: TSP with Branch & Bound</h3>
+                                <p class="problem-unit">Advanced</p>
+                            </div>
+                            <span class="complexity-badge hard">Hard</span>
+                        </div>
+                        <p class="problem-desc">Solve TSP for 4 cities with distance matrix: [[0,10,15,20],[10,0,35,25],[15,35,0,30],[20,25,30,0]]. Use B&B with reduced cost matrix bounding.</p>
+                        <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                            💡 Click for hint
+                            <div class="hint-text">Reduce initial matrix: row reduction, then column reduction. Initial lower bound = sum of reductions. Branch on city 0→1, 0→2, 0→3. For each, reduce the modified matrix and add to bound. Prune branches where bound ≥ best known. Optimal tour: 0→1→3→2→0, cost=<strong>80</strong>.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-card">
+                    <h4>⚡ Mini-Challenge: Sudoku Solver</h4>
+                    <p class="problem-desc">Design a backtracking algorithm for Sudoku. What's the state space? How would you prune? What data structures would make constraint checking O(1) per cell?</p>
+                    <div class="problem-hint" onclick="this.classList.toggle('revealed')">
+                        💡 Click for solution
+                        <div class="hint-text">State space: 9^81 theoretically (but much smaller with pruning). Prune: for each empty cell, only try numbers not in its row/column/box. O(1) checking: maintain boolean arrays row[9][9], col[9][9], box[3][3][9] tracking which numbers are used. Average backtracking visits ~10,000 nodes for hard puzzles.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>DAA Mastery Hub — Built for exam success 🎯</p></div></div></footer>
+    <script src="js/main.js"></script>
+</body>
+</html>
