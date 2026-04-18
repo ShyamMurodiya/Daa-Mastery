@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unit 4: Dynamic Programming — DAA Mastery Hub</title>
-    <meta name="description" content="Master Dynamic Programming: 0/1 Knapsack, LCS, Matrix Chain Multiplication, Floyd-Warshall with DP tables, memoization vs tabulation.">
+    <title>Unit IV: Backtracking & B&B — DAA Mastery Hub</title>
+    <meta name="description" content="Master Unit IV: Backtracking, Branch & Bound, Lower Bound Theory, and Graph Traversals.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -20,11 +20,11 @@
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle active">Units <span class="arrow">▾</span></a>
                     <ul class="dropdown-menu">
-                        <li><a href="unit1.html">Unit 1: Foundations</a></li>
-                        <li><a href="unit2.html">Unit 2: Divide & Conquer</a></li>
-                        <li><a href="unit3.html">Unit 3: Greedy Algorithms</a></li>
-                        <li><a href="unit4.html" class="active">Unit 4: Dynamic Programming</a></li>
-                        <li><a href="unit5.html">Unit 5: Backtracking & B&B</a></li>
+                        <li><a href="unit1.html">Unit I: Introduction & D&C</a></li>
+                        <li><a href="unit2.html">Unit II: Greedy Method</a></li>
+                        <li><a href="unit3.html">Unit III: Dynamic Programming</a></li>
+                        <li><a href="unit4.html" class="active">Unit IV: Backtracking & B&B</a></li>
+                        <li><a href="unit5.html">Unit V: P vs NP</a></li>
                     </ul>
                 </li>
                 <li><a href="../algorithms.html">Algorithms</a></li>
@@ -38,9 +38,9 @@
 
     <section class="unit-hero">
         <div class="container">
-            <span class="unit-badge">Unit 4 of 5</span>
-            <h1>Dynamic <span class="gradient-text">Programming</span></h1>
-            <p class="unit-desc">The most powerful algorithmic paradigm — solve complex optimization problems by breaking them into overlapping subproblems and storing their solutions.</p>
+            <span class="unit-badge">Unit IV</span>
+            <h1>Backtracking & <span class="gradient-text">Branch and Bound</span></h1>
+            <p class="unit-desc">Learn how to systematically search exhaustive spaces to find solutions via Backtracking (satisfaction) and Branch & Bound (optimization).</p>
         </div>
     </section>
 
@@ -48,268 +48,60 @@
         <div class="toc">
             <h3>📋 In This Unit</h3>
             <div class="toc-list">
-                <a href="#dp-fundamentals"><span class="toc-num">4.1</span> DP Fundamentals</a>
-                <a href="#greedy-vs-dp"><span class="toc-num">4.2</span> Greedy vs DP</a>
-                <a href="#knapsack01"><span class="toc-num">4.3</span> 0/1 Knapsack</a>
-                <a href="#lcs"><span class="toc-num">4.4</span> Longest Common Subsequence</a>
-                <a href="#mcm"><span class="toc-num">4.5</span> Matrix Chain Multiplication</a>
-                <a href="#floyd"><span class="toc-num">4.6</span> Floyd-Warshall</a>
-                <a href="#quiz4"><span class="toc-num">4.7</span> Self-Test Quiz</a>
+                <a href="#backtracking"><span class="toc-num">4.1</span> Backtracking</a>
+                <a href="#bnb"><span class="toc-num">4.2</span> Branch and Bound</a>
+                <a href="#other"><span class="toc-num">4.3</span> Lower Bound Theory & Traversals</a>
+                <a href="#quiz4"><span class="toc-num">4.4</span> Self-Test Quiz</a>
             </div>
         </div>
 
-        <!-- 4.1 DP Fundamentals -->
-        <section class="concept-section" id="dp-fundamentals">
-            <h2 class="concept-title"><span class="emoji">🧩</span> 4.1 DP Fundamentals</h2>
+        <!-- 4.1 Backtracking -->
+        <section class="concept-section" id="backtracking">
+            <h2 class="concept-title"><span class="emoji">🔙</span> 4.1 Backtracking</h2>
             <div class="concept-body">
                 <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <h4>What makes DP different from plain recursion?</h4>
-                    <p>Consider computing Fibonacci(50). Plain recursion computes Fibonacci(30) millions of times! DP says: <strong>"If you've already computed it, save it. Don't recompute."</strong></p>
-                    <p><strong>Two conditions for DP:</strong></p>
+                    <span class="info-box-label">💡 Expanding State-Space Trees</span>
+                    <p>Backtracking systematically searches for a solution to a problem among all available options. If an option violates constraints, it is "pruned" and the algorithm backtracks to the previous valid state.</p>
+                </div>
+                
+                <div class="info-box technical">
+                    <span class="info-box-label">⚙️ Core Problems</span>
                     <ul>
-                        <li><strong>Overlapping Subproblems:</strong> The same subproblems are solved again and again (unlike D&C where subproblems are independent)</li>
-                        <li><strong>Optimal Substructure:</strong> Optimal solution contains optimal sub-solutions</li>
+                        <li><strong>N-Queens:</strong> Placing $N$ queens on an $N \times N$ chessboard such that no two queens attack each other.</li>
+                        <li><strong>Graph Coloring:</strong> Coloring nodes of a graph using $m$ colors such that no two adjacent nodes share the same color.</li>
+                        <li><strong>Hamiltonian Cycle:</strong> Finding a cycle in an undirected graph that visits every vertex exactly once and returns to the starting vertex.</li>
+                        <li><strong>15 Puzzle:</strong> Moving tiles on a $4 \times 4$ board to reach a target configuration, optimally solved using state-space exploration.</li>
                     </ul>
                 </div>
+            </div>
+        </section>
 
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Two Approaches</span>
-                    <div class="algo-compare">
-                        <div class="algo-side">
-                            <h4>🔝 Top-Down (Memoization)</h4>
-                            <div class="algo-prop"><span class="label">Approach</span><span class="value">Recursive + cache</span></div>
-                            <div class="algo-prop"><span class="label">How</span><span class="value">Start from main problem, recurse, store results</span></div>
-                            <div class="algo-prop"><span class="label">Pros</span><span class="value">Easy to write, only solves needed subproblems</span></div>
-                            <div class="algo-prop"><span class="label">Cons</span><span class="value">Recursion overhead, stack overflow risk</span></div>
-                        </div>
-                        <div class="algo-vs">VS</div>
-                        <div class="algo-side">
-                            <h4>⬆️ Bottom-Up (Tabulation)</h4>
-                            <div class="algo-prop"><span class="label">Approach</span><span class="value">Iterative + table</span></div>
-                            <div class="algo-prop"><span class="label">How</span><span class="value">Fill table from smallest subproblems up</span></div>
-                            <div class="algo-prop"><span class="label">Pros</span><span class="value">No recursion, constant space optimization possible</span></div>
-                            <div class="algo-prop"><span class="label">Cons</span><span class="value">May solve unnecessary subproblems</span></div>
-                        </div>
-                    </div>
+        <!-- 4.2 Branch & Bound -->
+        <section class="concept-section" id="bnb">
+            <h2 class="concept-title"><span class="emoji">📦</span> 4.2 Branch and Bound</h2>
+            <div class="concept-body">
+                <div class="info-box intuition">
+                    <span class="info-box-label">💡 Optimization with Bounds</span>
+                    <p>Unlike backtracking which is mostly for decision/satisfaction problems, Branch and Bound is for <strong>optimization</strong>. It keeps track of the best solution found so far and uses bounding functions to prune branches that cannot yield a better solution.</p>
                 </div>
 
                 <div class="info-box example">
-                    <span class="info-box-label">📝 Fibonacci — Both Approaches</span>
-                    <div class="code-block">
-                        <div class="code-header"><span class="code-lang">C++ — Memoization</span><button class="code-copy">Copy</button></div>
-                        <div class="code-body">
-<pre><span class="keyword">int</span> memo[<span class="number">1001</span>];
-<span class="keyword">memset</span>(memo, -<span class="number">1</span>, <span class="keyword">sizeof</span>(memo));
-
-<span class="keyword">int</span> <span class="function">fib</span>(<span class="keyword">int</span> n) {
-    <span class="keyword">if</span> (n <= <span class="number">1</span>) <span class="keyword">return</span> n;
-    <span class="keyword">if</span> (memo[n] != -<span class="number">1</span>) <span class="keyword">return</span> memo[n];  <span class="comment">// already computed!</span>
-    <span class="keyword">return</span> memo[n] = fib(n-<span class="number">1</span>) + fib(n-<span class="number">2</span>);
-}</pre>
-                        </div>
-                    </div>
-                    <div class="code-block">
-                        <div class="code-header"><span class="code-lang">C++ — Tabulation</span><button class="code-copy">Copy</button></div>
-                        <div class="code-body">
-<pre><span class="keyword">int</span> <span class="function">fib</span>(<span class="keyword">int</span> n) {
-    <span class="keyword">int</span> dp[n+<span class="number">1</span>];
-    dp[<span class="number">0</span>] = <span class="number">0</span>; dp[<span class="number">1</span>] = <span class="number">1</span>;
-    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">2</span>; i <= n; i++)
-        dp[i] = dp[i-<span class="number">1</span>] + dp[i-<span class="number">2</span>];
-    <span class="keyword">return</span> dp[n];
-}</pre>
-                        </div>
-                    </div>
-                    <p>Both are O(n) time — but plain recursion is O(2ⁿ)! That's the power of DP.</p>
+                    <span class="info-box-label">📝 Traveling Salesman Problem (TSP)</span>
+                    <p>TSP requires finding the shortest possible route that visits each given city exactly once and returns to the origin city.</p>
+                    <p>In B&B, we maintain a reduced cost matrix to calculate the lower bound of traveling distances. We use LC-Search (Least Cost Search) using a priority queue to explore the most promising paths first.</p>
                 </div>
             </div>
         </section>
 
-        <!-- 4.2 Greedy vs DP -->
-        <section class="concept-section" id="greedy-vs-dp">
-            <h2 class="concept-title"><span class="emoji">⚖️</span> 4.2 Greedy vs Dynamic Programming</h2>
+        <!-- 4.3 Other -->
+        <section class="concept-section" id="other">
+            <h2 class="concept-title"><span class="emoji">📉</span> 4.3 Lower Bound Theory & Traversals</h2>
             <div class="concept-body">
                 <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Key Differences</span>
-                    <div class="dry-run">
-                        <table>
-                            <thead><tr><th>Aspect</th><th>Greedy</th><th>Dynamic Programming</th></tr></thead>
-                            <tbody>
-                                <tr><td><strong>Choice</strong></td><td>Make the best local choice NOW</td><td>Try ALL choices, pick the best</td></tr>
-                                <tr><td><strong>Subproblems</strong></td><td>Never revisited</td><td>Overlapping, solved multiple times</td></tr>
-                                <tr><td><strong>Guarantee</strong></td><td>Not always optimal</td><td>Always optimal (if applicable)</td></tr>
-                                <tr><td><strong>Speed</strong></td><td>Usually faster</td><td>Usually slower but correct</td></tr>
-                                <tr><td><strong>Knapsack</strong></td><td>Fractional → ✅ works</td><td>0/1 → ✅ works</td></tr>
-                                <tr><td><strong>Shortest Path</strong></td><td>Dijkstra (non-negative)</td><td>Floyd-Warshall, Bellman-Ford</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="tip-box">
-                    <span class="tip-icon">💡</span>
-                    <p><strong>Exam strategy:</strong> If the problem says "maximize/minimize" and has overlapping subproblems → think DP. If making a local choice always gives the global optimum → greedy is simpler and faster.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4.3 0/1 Knapsack -->
-        <section class="concept-section" id="knapsack01">
-            <h2 class="concept-title"><span class="emoji">🎒</span> 4.3 0/1 Knapsack Problem</h2>
-            <div class="concept-body">
-                <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <p>You have a bag with capacity W. Items have weights and values. You either take an item completely (1) or leave it (0) — no fractions! For each item, you have two choices: include it or exclude it. Try BOTH and pick the better one.</p>
-                    <div class="formula">
-                        <span class="label">DP Recurrence</span>
-                        dp[i][w] = max(dp[i-1][w], val[i] + dp[i-1][w - wt[i]])
-                    </div>
-                    <p>"Max of (don't take item i) vs (take item i + best for remaining capacity)"</p>
-                </div>
-
-                <div class="info-box example">
-                    <span class="info-box-label">📝 Dry Run</span>
-                    <h4>W = 7, Items: {(1,1), (3,4), (4,5), (5,7)} → (weight, value)</h4>
-                    <div class="dry-run">
-                        <table>
-                            <thead><tr><th>i\w</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
-                            <tbody>
-                                <tr><td><strong>0</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-                                <tr><td><strong>1 (1,1)</strong></td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-                                <tr><td><strong>2 (3,4)</strong></td><td>0</td><td>1</td><td>1</td><td>4</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
-                                <tr><td><strong>3 (4,5)</strong></td><td>0</td><td>1</td><td>1</td><td>4</td><td>5</td><td>6</td><td>6</td><td>9</td></tr>
-                                <tr class="highlight-row"><td><strong>4 (5,7)</strong></td><td>0</td><td>1</td><td>1</td><td>4</td><td>5</td><td>7</td><td>8</td><td><strong>9</strong></td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p><strong>Answer: dp[4][7] = 9</strong> (take items 2 and 3: weight=3+4=7, value=4+5=9)</p>
-                    <div class="formula">
-                        <span class="label">Complexity</span>
-                        Time: O(n × W) | Space: O(n × W) — can be optimized to O(W)
-                    </div>
-                </div>
-
-                <div class="info-box trap">
-                    <span class="info-box-label">⚠️ Exam Traps</span>
+                    <span class="info-box-label">⚙️ Fundamental Concepts</span>
                     <ul>
-                        <li><strong>Trap:</strong> O(nW) is PSEUDO-POLYNOMIAL, not truly polynomial! W is a number, not the input size</li>
-                        <li><strong>Trap:</strong> Don't confuse with Fractional Knapsack — 0/1 cannot use greedy!</li>
-                        <li><strong>Trap:</strong> When filling the table, if wt[i] > w, then dp[i][w] = dp[i-1][w] (can't include the item)</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4.4 LCS -->
-        <section class="concept-section" id="lcs">
-            <h2 class="concept-title"><span class="emoji">📏</span> 4.4 Longest Common Subsequence (LCS)</h2>
-            <div class="concept-body">
-                <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <p>Find the longest sequence that appears in BOTH strings (not necessarily contiguous). E.g., LCS of "ABCBDAB" and "BDCAB" = "BCAB" (length 4).</p>
-                    <div class="formula">
-                        <span class="label">DP Recurrence</span>
-                        If X[i] == Y[j]: dp[i][j] = dp[i-1][j-1] + 1<br>
-                        Else: dp[i][j] = max(dp[i-1][j], dp[i][j-1])
-                    </div>
-                </div>
-
-                <div class="info-box example">
-                    <span class="info-box-label">📝 Dry Run</span>
-                    <h4>X = "ABCB", Y = "BDCB"</h4>
-                    <div class="dry-run">
-                        <table>
-                            <thead><tr><th></th><th>""</th><th>B</th><th>D</th><th>C</th><th>B</th></tr></thead>
-                            <tbody>
-                                <tr><td><strong>""</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-                                <tr><td><strong>A</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-                                <tr><td><strong>B</strong></td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-                                <tr><td><strong>C</strong></td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td></tr>
-                                <tr class="highlight-row"><td><strong>B</strong></td><td>0</td><td>1</td><td>1</td><td>2</td><td><strong>3</strong></td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p><strong>LCS length = 3</strong> (the subsequence "BCB"). Time: <span class="math">O(m × n)</span>, Space: <span class="math">O(m × n)</span></p>
-                </div>
-
-                <div class="info-box application">
-                    <span class="info-box-label">🌍 Real-World Applications</span>
-                    <ul>
-                        <li><strong>Git diff:</strong> Shows differences between file versions using LCS</li>
-                        <li><strong>DNA sequence alignment:</strong> Finding common patterns in biological sequences</li>
-                        <li><strong>Spell checkers:</strong> Edit distance (related to LCS) suggests corrections</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4.5 MCM -->
-        <section class="concept-section" id="mcm">
-            <h2 class="concept-title"><span class="emoji">⛓️</span> 4.5 Matrix Chain Multiplication</h2>
-            <div class="concept-body">
-                <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <p>Given matrices A₁ × A₂ × A₃ × ... × Aₙ, the order of multiplication doesn't change the result but VASTLY affects the number of operations. MCM finds the optimal parenthesization.</p>
-                    <p><strong>Example:</strong> A(10×30) × B(30×5) × C(5×60)</p>
-                    <ul>
-                        <li>(A×B)×C = 10×30×5 + 10×5×60 = 1500 + 3000 = <strong>4500</strong> multiplications</li>
-                        <li>A×(B×C) = 30×5×60 + 10×30×60 = 9000 + 18000 = <strong>27000</strong> multiplications!</li>
-                    </ul>
-                    <p>6x difference! The right order matters enormously.</p>
-                </div>
-
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ DP Formulation</span>
-                    <div class="formula">
-                        <span class="label">Recurrence</span>
-                        dp[i][j] = min over k (dp[i][k] + dp[k+1][j] + p[i-1]×p[k]×p[j])
-                    </div>
-                    <p>Where p[] is the dimensions array. We try every split point k between i and j.</p>
-                    <p><strong>Table filling order:</strong> Diagonal by diagonal (chain length 2, then 3, then 4, ...)</p>
-                    <div class="formula">
-                        <span class="label">Complexity</span>
-                        Time: O(n³) | Space: O(n²)
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4.6 Floyd-Warshall -->
-        <section class="concept-section" id="floyd">
-            <h2 class="concept-title"><span class="emoji">🛤️</span> 4.6 Floyd-Warshall Algorithm</h2>
-            <div class="concept-body">
-                <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <p>Find shortest paths between ALL pairs of vertices. For each pair (i, j), check if going through an intermediate vertex k gives a shorter path.</p>
-                    <div class="formula">
-                        <span class="label">Core Idea</span>
-                        dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])
-                    </div>
-                    <p>Three nested loops: for each k, for each i, for each j → <span class="math">O(V³)</span></p>
-                </div>
-
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Code</span>
-                    <div class="code-block">
-                        <div class="code-header"><span class="code-lang">C++</span><button class="code-copy">Copy</button></div>
-                        <div class="code-body">
-<pre><span class="comment">// dist[][] initialized with edge weights, INF for no edge, 0 for diagonal</span>
-<span class="keyword">for</span> (<span class="keyword">int</span> k = <span class="number">0</span>; k < V; k++)
-    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < V; i++)
-        <span class="keyword">for</span> (<span class="keyword">int</span> j = <span class="number">0</span>; j < V; j++)
-            dist[i][j] = <span class="function">min</span>(dist[i][j], dist[i][k] + dist[k][j]);</pre>
-                        </div>
-                    </div>
-                    <p><strong>Key:</strong> The k-loop MUST be the outermost loop! This is the most common exam mistake.</p>
-                </div>
-
-                <div class="info-box trap">
-                    <span class="info-box-label">⚠️ Exam Traps</span>
-                    <ul>
-                        <li><strong>Trap:</strong> k-loop MUST be outermost. If you put i or j outermost, the algorithm is incorrect!</li>
-                        <li><strong>Trap:</strong> Floyd-Warshall handles negative edges but NOT negative cycles. Check diagonal for negative values to detect negative cycles.</li>
-                        <li><strong>vs Dijkstra:</strong> Floyd-Warshall gives ALL pairs in O(V³). Running Dijkstra V times gives O(V(V+E)log V) — better for sparse graphs.</li>
+                        <li><strong>Lower Bound Theory:</strong> Determines the minimum amount of time required to solve a problem theoretically. For example, any comparison-based sorting algorithm requires at least $\Omega(n \log n)$ comparisons. Proved using decision trees.</li>
+                        <li><strong>Graph Traversal:</strong> Methods like <strong>BFS</strong> (Breadth-First Search, using Queues) and <strong>DFS</strong> (Depth-First Search, using Stacks) used universally for graphing state-states in AI, or simple network paths.</li>
                     </ul>
                 </div>
             </div>
@@ -317,35 +109,23 @@
 
         <!-- Quiz -->
         <section class="concept-section" id="quiz4">
-            <h2 class="concept-title"><span class="emoji">🎯</span> 4.7 Self-Test Quiz</h2>
+            <h2 class="concept-title"><span class="emoji">🎯</span> 4.4 Self-Test Quiz</h2>
             <div class="concept-body">
                 <div class="quiz-container">
-                    <p class="quiz-question">Q1: What is the time complexity of 0/1 Knapsack with n items and capacity W?</p>
+                    <p class="quiz-question">Which problem involves finding a route through a graph that visits every node exactly once?</p>
                     <div class="quiz-options">
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">A</span> O(n log n)</div>
-                        <div class="quiz-option" data-correct="true"><span class="option-letter">B</span> O(n × W)</div>
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">C</span> O(2ⁿ)</div>
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">D</span> O(n²)</div>
+                        <div class="quiz-option" data-correct="false"><span class="option-letter">A</span> Graph Coloring</div>
+                        <div class="quiz-option" data-correct="true"><span class="option-letter">B</span> Hamiltonian Cycle</div>
+                        <div class="quiz-option" data-correct="false"><span class="option-letter">C</span> Traveling Salesman</div>
                     </div>
-                    <div class="quiz-explanation"><strong>Explanation:</strong> The DP table has n rows and W+1 columns. Each cell takes O(1) to compute. Total: O(n × W). Note: this is pseudo-polynomial.</div>
-                </div>
-
-                <div class="quiz-container">
-                    <p class="quiz-question">Q2: In Floyd-Warshall, which loop MUST be outermost?</p>
-                    <div class="quiz-options">
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">A</span> The i (source) loop</div>
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">B</span> The j (destination) loop</div>
-                        <div class="quiz-option" data-correct="true"><span class="option-letter">C</span> The k (intermediate vertex) loop</div>
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">D</span> Order doesn't matter</div>
-                    </div>
-                    <div class="quiz-explanation"><strong>Explanation:</strong> The k-loop must be outermost because we need all paths through vertices {1..k-1} to be computed before considering vertex k as an intermediate. Swapping loop order gives incorrect results!</div>
+                    <div class="quiz-explanation"><strong>Explanation:</strong> Both B and C visit all nodes, but Hamiltonian Cycle just tries to find ANY valid cycle (Backtracking satisfaction), while TSP optimizes the weight to find the shortest (Branch and Bound optimization). The phrasing typically points to Hamiltonian Cycle for mere visitation.</div>
                 </div>
             </div>
         </section>
 
         <div class="unit-nav">
-            <a href="unit3.html" class="unit-nav-link prev"><span class="nav-dir">← Previous</span><span class="nav-title">Unit 3: Greedy Algorithms</span></a>
-            <a href="unit5.html" class="unit-nav-link next"><span class="nav-dir">Next Unit →</span><span class="nav-title">Unit 5: Backtracking & B&B</span></a>
+            <a href="unit3.html" class="unit-nav-link prev"><span class="nav-dir">← Previous Unit</span><span class="nav-title">Unit III: DP</span></a>
+            <a href="unit5.html" class="unit-nav-link next"><span class="nav-dir">Next Unit →</span><span class="nav-title">Unit V: P vs NP</span></a>
         </div>
     </div>
 

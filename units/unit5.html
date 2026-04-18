@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unit 5: Backtracking & Branch and Bound — DAA Mastery Hub</title>
-    <meta name="description" content="Master Backtracking and Branch & Bound: N-Queens, Sum of Subsets, Graph Coloring, Hamiltonian Cycle, B&B for Knapsack and TSP.">
+    <title>Unit V: P vs NP — DAA Mastery Hub</title>
+    <meta name="description" content="Master Unit V: P vs NP concepts, NP-Hard, NP-Complete, and Polynomial Reduction techniques.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -20,11 +20,11 @@
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle active">Units <span class="arrow">▾</span></a>
                     <ul class="dropdown-menu">
-                        <li><a href="unit1.html">Unit 1: Foundations</a></li>
-                        <li><a href="unit2.html">Unit 2: Divide & Conquer</a></li>
-                        <li><a href="unit3.html">Unit 3: Greedy Algorithms</a></li>
-                        <li><a href="unit4.html">Unit 4: Dynamic Programming</a></li>
-                        <li><a href="unit5.html" class="active">Unit 5: Backtracking & B&B</a></li>
+                        <li><a href="unit1.html">Unit I: Introduction & D&C</a></li>
+                        <li><a href="unit2.html">Unit II: Greedy Method</a></li>
+                        <li><a href="unit3.html">Unit III: Dynamic Programming</a></li>
+                        <li><a href="unit4.html">Unit IV: Backtracking & B&B</a></li>
+                        <li><a href="unit5.html" class="active">Unit V: P vs NP</a></li>
                     </ul>
                 </li>
                 <li><a href="../algorithms.html">Algorithms</a></li>
@@ -38,9 +38,9 @@
 
     <section class="unit-hero">
         <div class="container">
-            <span class="unit-badge">Unit 5 of 5</span>
-            <h1>Backtracking & <span class="gradient-text">Branch and Bound</span></h1>
-            <p class="unit-desc">Systematically search through all possibilities while intelligently pruning branches that cannot lead to solutions — tackling NP-hard problems efficiently.</p>
+            <span class="unit-badge">Unit V</span>
+            <h1>P vs <span class="gradient-text">NP</span></h1>
+            <p class="unit-desc">Explore the frontiers of computer science: understanding problem complexity classes, intractability, and the most famous open problem in math.</p>
         </div>
     </section>
 
@@ -48,316 +48,84 @@
         <div class="toc">
             <h3>📋 In This Unit</h3>
             <div class="toc-list">
-                <a href="#bt-fundamentals"><span class="toc-num">5.1</span> Backtracking Fundamentals</a>
-                <a href="#nqueens"><span class="toc-num">5.2</span> N-Queens Problem</a>
-                <a href="#sum-subsets"><span class="toc-num">5.3</span> Sum of Subsets</a>
-                <a href="#graph-coloring"><span class="toc-num">5.4</span> Graph Coloring</a>
-                <a href="#hamiltonian"><span class="toc-num">5.5</span> Hamiltonian Cycle</a>
-                <a href="#bnb"><span class="toc-num">5.6</span> Branch and Bound</a>
-                <a href="#quiz5"><span class="toc-num">5.7</span> Self-Test Quiz</a>
+                <a href="#concepts"><span class="toc-num">5.1</span> Concepts</a>
+                <a href="#types"><span class="toc-num">5.2</span> Types (NP-Hard, NP-Complete)</a>
+                <a href="#techniques"><span class="toc-num">5.3</span> Techniques (Reduction)</a>
+                <a href="#quiz5"><span class="toc-num">5.4</span> Self-Test Quiz</a>
             </div>
         </div>
 
-        <!-- 5.1 Backtracking Fundamentals -->
-        <section class="concept-section" id="bt-fundamentals">
-            <h2 class="concept-title"><span class="emoji">🔙</span> 5.1 Backtracking Fundamentals</h2>
+        <!-- 5.1 Concepts -->
+        <section class="concept-section" id="concepts">
+            <h2 class="concept-title"><span class="emoji">⚡</span> 5.1 Concepts (P and NP)</h2>
             <div class="concept-body">
                 <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <h4>The "Try, Fail, Undo" Strategy</h4>
-                    <p>Imagine solving a maze. At each junction, you:</p>
+                    <span class="info-box-label">💡 P vs NP Overview</span>
+                    <p>Algorithm theory categorizes problems based on the computational resources needed to solve them.</p>
                     <ul>
-                        <li><strong>Try</strong> one path</li>
-                        <li>If it's a dead end → <strong>backtrack</strong> to the junction</li>
-                        <li><strong>Try</strong> the next path</li>
-                        <li>Repeat until you find the exit or exhaust all options</li>
-                    </ul>
-                    <p><strong>Backtracking = DFS on a state-space tree + pruning.</strong> We explore branches and "prune" (cut off) branches that we know can't lead to valid solutions.</p>
-                </div>
-
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ General Template</span>
-                    <div class="code-block">
-                        <div class="code-header"><span class="code-lang">Pseudocode</span><button class="code-copy">Copy</button></div>
-                        <div class="code-body">
-<pre><span class="keyword">void</span> <span class="function">backtrack</span>(state) {
-    <span class="keyword">if</span> (isSolution(state)) {
-        <span class="function">processSolution</span>(state);
-        <span class="keyword">return</span>;
-    }
-    <span class="keyword">for</span> (each choice in choices(state)) {
-        <span class="keyword">if</span> (<span class="function">isValid</span>(choice)) {        <span class="comment">// PRUNING</span>
-            <span class="function">makeChoice</span>(choice);
-            <span class="function">backtrack</span>(next_state);
-            <span class="function">undoChoice</span>(choice);          <span class="comment">// BACKTRACK</span>
-        }
-    }
-}</pre>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="info-box trap">
-                    <span class="info-box-label">⚠️ Key Distinction</span>
-                    <ul>
-                        <li><strong>Backtracking vs Brute Force:</strong> Brute force checks ALL possibilities. Backtracking prunes invalid branches early → much faster in practice</li>
-                        <li><strong>Backtracking vs DP:</strong> Backtracking explores a state-space tree (no overlapping subproblems). DP stores solutions to overlapping subproblems</li>
+                        <li><strong>P (Polynomial Time):</strong> Problems that can be <em>solved</em> by a deterministic tuning machine in polynomial time $O(n^k)$. E.g., Sorting, Shortest Path.</li>
+                        <li><strong>NP (Non-deterministic Polynomial Time):</strong> Problems whose solutions can be <em>verified</em> in polynomial time. (Every problem in P is formally in NP). E.g., TSP, Sudoku, SAT.</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- 5.2 N-Queens -->
-        <section class="concept-section" id="nqueens">
-            <h2 class="concept-title"><span class="emoji">♛</span> 5.2 N-Queens Problem</h2>
+        <!-- 5.2 Types -->
+        <section class="concept-section" id="types">
+            <h2 class="concept-title"><span class="emoji">🔴</span> 5.2 Types (NP-Hard & NP-Complete)</h2>
             <div class="concept-body">
-                <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <p>Place N queens on an N×N board such that no two queens attack each other (no same row, column, or diagonal). We place queens <strong>one row at a time</strong>, checking if the placement is safe.</p>
+                <div class="info-box technical">
+                    <span class="info-box-label">⚙️ Classification</span>
+                    <p>Problems that go beyond the solvable realm are classified into NP-Hard and NP-Complete.</p>
+                    <ul>
+                        <li><strong>NP-Hard:</strong> A problem is NP-Hard if an algorithm for solving it can be translated into one for solving any NP problem. It's at least as hard as the hardest problems in NP (they don't even have to be verifiable in polynomial time).</li>
+                        <li><strong>NP-Complete (NPC):</strong> A problem is NP-Complete if it is both in NP <strong>AND</strong> NP-Hard. It's the "hardest problem in NP". If you find a polynomial time algorithm for one NPC problem, you solve ALL NPC problems (meaning $P = NP$).</li>
+                    </ul>
                 </div>
-
+                
                 <div class="info-box example">
-                    <span class="info-box-label">📝 4-Queens Dry Run</span>
-                    <div class="diagram-box">
-<pre>
-Attempt 1:                    Attempt 2:                    Solution:
-+---+---+---+---+            +---+---+---+---+             +---+---+---+---+
-|   | Q |   |   |  Row 0     |   |   | Q |   |  Row 0     |   | Q |   |   |
-+---+---+---+---+            +---+---+---+---+             +---+---+---+---+
-|   |   |   | Q |  Row 1     | Q |   |   |   |  Row 1     |   |   |   | Q |
-+---+---+---+---+            +---+---+---+---+             +---+---+---+---+
-| Q |   |   |   |  Row 2     |   |   |   | Q |  Row 2     | Q |   |   |   |
-+---+---+---+---+            +---+---+---+---+             +---+---+---+---+
-|   |   | ✗ |   |  Row 3     |   | Q |   |   |  Row 3     |   |   | Q |   |
-+---+---+---+---+  FAIL!     +---+---+---+---+  ✅         +---+---+---+---+
-
-Q at (0,1) → (1,3) → (2,0)  Q at (0,2) → (1,0) → (2,3)  Another valid solution
-→ No safe col for row 3      → (3,1) → SUCCESS!
-→ BACKTRACK!
-</pre>
-                    </div>
-                </div>
-
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Checking Safety</span>
-                    <p>For queen at (row, col), check all previously placed queens (r, c):</p>
+                    <span class="info-box-label">📝 Famous NP-Complete Problems</span>
                     <ul>
-                        <li><strong>Same column:</strong> c == col</li>
-                        <li><strong>Same diagonal:</strong> |row - r| == |col - c|</li>
-                    </ul>
-                    <p>No need to check same row — we place one queen per row by design!</p>
-                    <div class="code-block">
-                        <div class="code-header"><span class="code-lang">C++</span><button class="code-copy">Copy</button></div>
-                        <div class="code-body">
-<pre><span class="keyword">bool</span> <span class="function">isSafe</span>(<span class="keyword">int</span> board[], <span class="keyword">int</span> row, <span class="keyword">int</span> col) {
-    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < row; i++) {
-        <span class="keyword">if</span> (board[i] == col ||                  <span class="comment">// same column</span>
-            <span class="function">abs</span>(board[i] - col) == <span class="function">abs</span>(i - row))  <span class="comment">// same diagonal</span>
-            <span class="keyword">return false</span>;
-    }
-    <span class="keyword">return true</span>;
-}
-
-<span class="keyword">void</span> <span class="function">solveNQueens</span>(<span class="keyword">int</span> board[], <span class="keyword">int</span> row, <span class="keyword">int</span> n) {
-    <span class="keyword">if</span> (row == n) { <span class="function">printSolution</span>(board, n); <span class="keyword">return</span>; }
-    <span class="keyword">for</span> (<span class="keyword">int</span> col = <span class="number">0</span>; col < n; col++) {
-        <span class="keyword">if</span> (<span class="function">isSafe</span>(board, row, col)) {
-            board[row] = col;
-            <span class="function">solveNQueens</span>(board, row+<span class="number">1</span>, n);
-            <span class="comment">// backtrack implicitly — next iteration overwrites board[row]</span>
-        }
-    }
-}</pre>
-                        </div>
-                    </div>
-                    <p><strong>Worst case:</strong> O(n!) — but pruning reduces it dramatically in practice.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5.3 Sum of Subsets -->
-        <section class="concept-section" id="sum-subsets">
-            <h2 class="concept-title"><span class="emoji">🔢</span> 5.3 Sum of Subsets</h2>
-            <div class="concept-body">
-                <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <p>Given a set of numbers and a target sum, find all subsets that add up to the target. For each number, decide: include it or exclude it.</p>
-                </div>
-
-                <div class="info-box example">
-                    <span class="info-box-label">📝 Dry Run</span>
-                    <h4>Set = {3, 4, 5, 6}, Target = 9</h4>
-                    <div class="step-list">
-                        <div class="step-item">
-                            <h4>Sort: {3, 4, 5, 6}, start with sum = 0</h4>
-                            <p>remaining = 3+4+5+6 = 18</p>
-                        </div>
-                        <div class="step-item">
-                            <h4>Include 3 → sum = 3</h4>
-                            <p>Include 4 → sum = 7. Include 5 → sum = 12 > 9, PRUNE! ✂️</p>
-                            <p>Exclude 5. Include 6 → sum = 13 > 9, PRUNE! ✂️</p>
-                        </div>
-                        <div class="step-item">
-                            <h4>Backtrack: Exclude 4 → sum = 3</h4>
-                            <p>Include 5 → sum = 8. Include 6 → sum = 14 > 9, PRUNE! ✂️</p>
-                            <p>Exclude 6 → sum = 8 ≠ 9. No more items.</p>
-                        </div>
-                        <div class="step-item">
-                            <h4>Include 6 → sum = 3+6 = 9 = Target ✅</h4>
-                            <p>Solution found: {3, 6}</p>
-                        </div>
-                        <div class="step-item">
-                            <h4>Continue: Exclude 3, Include 4</h4>
-                            <p>Include 5 → sum = 9 = Target ✅. Solution: {4, 5}</p>
-                        </div>
-                    </div>
-                    <div class="formula">
-                        <span class="label">Solutions</span>
-                        {3, 6} and {4, 5}
-                    </div>
-                </div>
-
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Pruning Conditions</span>
-                    <ul>
-                        <li><strong>Prune if:</strong> current_sum + next_item > target (overshoot)</li>
-                        <li><strong>Prune if:</strong> current_sum + remaining_sum < target (can't reach target even with all remaining items)</li>
-                    </ul>
-                    <p>These two conditions dramatically reduce the search space!</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5.4 Graph Coloring -->
-        <section class="concept-section" id="graph-coloring">
-            <h2 class="concept-title"><span class="emoji">🎨</span> 5.4 Graph Coloring</h2>
-            <div class="concept-body">
-                <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <p>Color a graph with at most m colors such that no two adjacent vertices have the same color. <strong>Strategy:</strong> For each vertex, try all m colors. If a color is valid (no adjacent vertex has it), assign it and move to the next vertex.</p>
-                </div>
-
-                <div class="info-box application">
-                    <span class="info-box-label">🌍 Real-World Applications</span>
-                    <ul>
-                        <li><strong>Map coloring:</strong> Color countries such that no two adjacent countries share a color (Four Color Theorem)</li>
-                        <li><strong>Scheduling:</strong> Assign time slots to exams where students have conflicts</li>
-                        <li><strong>Register allocation:</strong> Compilers use graph coloring to assign CPU registers</li>
+                        <li><strong>Boolean Satisfiability (SAT):</strong> Is there a combination of boolean variables that makes a formula TRUE?</li>
+                        <li><strong>0/1 Knapsack (Subset Sum):</strong> Maximizing knapsack value precisely without fractions.</li>
+                        <li><strong>Hamiltonian Cycle / TSP:</strong> Visiting all nodes.</li>
+                        <li><strong>Vertex Cover / Clique Problem:</strong> Finding subgraphs of tightly bound nodes.</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- 5.5 Hamiltonian -->
-        <section class="concept-section" id="hamiltonian">
-            <h2 class="concept-title"><span class="emoji">🗺️</span> 5.5 Hamiltonian Cycle</h2>
+        <!-- 5.3 Techniques -->
+        <section class="concept-section" id="techniques">
+            <h2 class="concept-title"><span class="emoji">🔁</span> 5.3 Techniques</h2>
             <div class="concept-body">
                 <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <p>Find a cycle that visits every vertex exactly once and returns to the start. Unlike Euler circuit (visits every <em>edge</em> once), Hamiltonian visits every <em>vertex</em> once. This is NP-complete — no known polynomial-time algorithm!</p>
-                </div>
-
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Backtracking Approach</span>
-                    <ul>
-                        <li>Start from vertex 0</li>
-                        <li>For each step, try adding an adjacent unvisited vertex</li>
-                        <li>If stuck (no valid next vertex) → backtrack</li>
-                        <li>If all vertices visited and last connects to start → found!</li>
-                    </ul>
-                    <p><strong>Time complexity:</strong> O(n!) in worst case — but pruning helps in practice.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5.6 Branch and Bound -->
-        <section class="concept-section" id="bnb">
-            <h2 class="concept-title"><span class="emoji">📦</span> 5.6 Branch and Bound</h2>
-            <div class="concept-body">
-                <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <h4>Backtracking + Smart Bounds</h4>
-                    <p>Branch and Bound is like backtracking but smarter. Instead of just checking if a solution is valid, we compute a <strong>bound</strong> (upper or lower bound) on the best possible solution in a branch. If the bound is worse than the best solution found so far, we prune the entire branch!</p>
-                </div>
-
-                <div class="algo-compare">
-                    <div class="algo-side">
-                        <h4>🔙 Backtracking</h4>
-                        <div class="algo-prop"><span class="label">Search</span><span class="value">DFS only</span></div>
-                        <div class="algo-prop"><span class="label">Pruning</span><span class="value">Feasibility check only</span></div>
-                        <div class="algo-prop"><span class="label">Used For</span><span class="value">Satisfaction problems (find ANY solution)</span></div>
-                        <div class="algo-prop"><span class="label">Examples</span><span class="value">N-Queens, Sudoku, Graph Coloring</span></div>
-                    </div>
-                    <div class="algo-vs">VS</div>
-                    <div class="algo-side">
-                        <h4>📦 Branch & Bound</h4>
-                        <div class="algo-prop"><span class="label">Search</span><span class="value">BFS, DFS, or Least-Cost</span></div>
-                        <div class="algo-prop"><span class="label">Pruning</span><span class="value">Feasibility + bound comparison</span></div>
-                        <div class="algo-prop"><span class="label">Used For</span><span class="value">Optimization problems (find BEST solution)</span></div>
-                        <div class="algo-prop"><span class="label">Examples</span><span class="value">0/1 Knapsack, TSP, Job Assignment</span></div>
-                    </div>
-                </div>
-
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ B&B for 0/1 Knapsack</span>
-                    <h4>Bounding Function</h4>
-                    <p>The upper bound at any node = current profit + (remaining capacity × best value/weight ratio of remaining items). This is essentially solving the fractional knapsack on remaining items.</p>
-                    <p><strong>Strategy:</strong></p>
-                    <ul>
-                        <li>Sort items by value/weight ratio (descending)</li>
-                        <li>At each node, compute the upper bound</li>
-                        <li>If upper bound ≤ best solution found so far → PRUNE</li>
-                        <li>Otherwise, branch into "include" and "exclude" children</li>
-                    </ul>
-                </div>
-
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ B&B Search Strategies</span>
-                    <div class="dry-run">
-                        <table>
-                            <thead><tr><th>Strategy</th><th>Data Structure</th><th>Behavior</th><th>Best For</th></tr></thead>
-                            <tbody>
-                                <tr><td><strong>FIFO</strong></td><td>Queue</td><td>BFS — explores level by level</td><td>Finding optimal faster</td></tr>
-                                <tr><td><strong>LIFO</strong></td><td>Stack</td><td>DFS — goes deep first</td><td>Memory efficiency</td></tr>
-                                <tr class="highlight-row"><td><strong>LC (Least Cost)</strong></td><td>Priority Queue</td><td>Expands most promising node</td><td>Best overall strategy</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
+                    <span class="info-box-label">💡 Polynomial Reduction</span>
+                    <p>To prove a new problem $B$ is NP-Complete, you don't start from scratch. You show that an existing known NP-Complete problem $A$ reduces to it.</p>
+                    <p><strong>Reduction $A \rightarrow B$:</strong> Take an instance of problem $A$, transform it in polynomial time into an instance of problem $B$. If you can solve $B$, you've automatically solved $A$. Thus, $B$ must be at least as hard as $A$!</p>
                 </div>
             </div>
         </section>
 
         <!-- Quiz -->
         <section class="concept-section" id="quiz5">
-            <h2 class="concept-title"><span class="emoji">🎯</span> 5.7 Self-Test Quiz</h2>
+            <h2 class="concept-title"><span class="emoji">🎯</span> 5.4 Self-Test Quiz</h2>
             <div class="concept-body">
                 <div class="quiz-container">
-                    <p class="quiz-question">Q1: In 4-Queens, how many solutions exist?</p>
+                    <p class="quiz-question">If a problem is in NP, what does it definitively mean?</p>
                     <div class="quiz-options">
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">A</span> 1</div>
-                        <div class="quiz-option" data-correct="true"><span class="option-letter">B</span> 2</div>
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">C</span> 4</div>
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">D</span> 8</div>
+                        <div class="quiz-option" data-correct="false"><span class="option-letter">A</span> It requires exponential time to solve.</div>
+                        <div class="quiz-option" data-correct="true"><span class="option-letter">B</span> A given solution can be verified in polynomial time.</div>
+                        <div class="quiz-option" data-correct="false"><span class="option-letter">C</span> It is an NP-Complete problem.</div>
                     </div>
-                    <div class="quiz-explanation"><strong>Explanation:</strong> The 4-Queens problem has exactly 2 distinct solutions: {(0,1),(1,3),(2,0),(3,2)} and {(0,2),(1,0),(2,3),(3,1)}.</div>
-                </div>
-
-                <div class="quiz-container">
-                    <p class="quiz-question">Q2: Branch and Bound differs from Backtracking primarily because:</p>
-                    <div class="quiz-options">
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">A</span> It uses BFS instead of DFS</div>
-                        <div class="quiz-option" data-correct="true"><span class="option-letter">B</span> It uses a bounding function to prune non-promising branches</div>
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">C</span> It only works on trees</div>
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">D</span> It doesn't use recursion</div>
-                    </div>
-                    <div class="quiz-explanation"><strong>Explanation:</strong> B&B's key advantage is the bounding function — it computes upper/lower bounds to eliminate branches that can't improve on the best known solution. B&B can use BFS, DFS, or LC search.</div>
+                    <div class="quiz-explanation"><strong>Explanation:</strong> NP stands for Nondeterministic Polynomial time, which characterizes problems for which a proposed solution can be quickly verified (in polynomial time). It does NOT definitively mean the problem takes exponential time to solve, as P is a subset of NP.</div>
                 </div>
             </div>
         </section>
 
         <div class="unit-nav">
-            <a href="unit4.html" class="unit-nav-link prev"><span class="nav-dir">← Previous</span><span class="nav-title">Unit 4: Dynamic Programming</span></a>
-            <a href="../algorithms.html" class="unit-nav-link next"><span class="nav-dir">Next →</span><span class="nav-title">Algorithm Comparisons</span></a>
+            <a href="unit4.html" class="unit-nav-link prev"><span class="nav-dir">← Previous Unit</span><span class="nav-title">Unit IV: Backtracking</span></a>
+            <!-- Last unit, no next -->
         </div>
     </div>
 

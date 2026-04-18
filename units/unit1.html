@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unit 1: Foundations of Algorithm Analysis — DAA Mastery Hub</title>
-    <meta name="description" content="Master algorithm analysis, asymptotic notations (Big-O, Theta, Omega), and recurrence relations with deep explanations and examples.">
+    <title>Unit I: Introduction & D&C — DAA Mastery Hub</title>
+    <meta name="description" content="Master Unit I: Analysis of Algorithms, Mathematical Tools, and Divide & Conquer.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,23 +12,19 @@
     <link rel="stylesheet" href="../css/units.css">
 </head>
 <body class="unit-page" data-unit="1">
-    <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="../index.html" class="nav-logo">
-                <span class="logo-icon">⟨/⟩</span>
-                <span class="logo-text">DAA <span class="accent">Mastery</span></span>
-            </a>
+            <a href="../index.html" class="nav-logo"><span class="logo-icon">⟨/⟩</span><span class="logo-text">DAA <span class="accent">Mastery</span></span></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html">Home</a></li>
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle active">Units <span class="arrow">▾</span></a>
                     <ul class="dropdown-menu">
-                        <li><a href="unit1.html" class="active">Unit 1: Foundations</a></li>
-                        <li><a href="unit2.html">Unit 2: Divide & Conquer</a></li>
-                        <li><a href="unit3.html">Unit 3: Greedy Algorithms</a></li>
-                        <li><a href="unit4.html">Unit 4: Dynamic Programming</a></li>
-                        <li><a href="unit5.html">Unit 5: Backtracking & B&B</a></li>
+                        <li><a href="unit1.html" class="active">Unit I: Introduction & D&C</a></li>
+                        <li><a href="unit2.html">Unit II: Greedy Method</a></li>
+                        <li><a href="unit3.html">Unit III: Dynamic Programming</a></li>
+                        <li><a href="unit4.html">Unit IV: Backtracking & B&B</a></li>
+                        <li><a href="unit5.html">Unit V: P vs NP</a></li>
                     </ul>
                 </li>
                 <li><a href="../algorithms.html">Algorithms</a></li>
@@ -36,401 +32,96 @@
                 <li><a href="../practice.html">Practice</a></li>
                 <li><a href="../studyplan.html">Study Plan</a></li>
             </ul>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                <span></span><span></span><span></span>
-            </button>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
         </div>
     </nav>
 
-    <!-- Unit Hero -->
     <section class="unit-hero">
         <div class="container">
-            <span class="unit-badge">Unit 1 of 5</span>
-            <h1>Foundations of <span class="gradient-text">Algorithm Analysis</span></h1>
-            <p class="unit-desc">The bedrock of DAA — learn to measure and compare algorithm efficiency using time/space complexity, asymptotic notations, and recurrence relations.</p>
+            <span class="unit-badge">Unit I</span>
+            <h1>Introduction & <span class="gradient-text">Divide and Conquer</span></h1>
+            <p class="unit-desc">The foundation of algorithm analysis, mathematical tools for recurrences, and the powerful Divide & Conquer paradigm.</p>
         </div>
     </section>
 
-    <!-- Table of Contents -->
     <div class="unit-content-wrapper">
         <div class="toc">
             <h3>📋 In This Unit</h3>
             <div class="toc-list">
-                <a href="#complexity"><span class="toc-num">1.1</span> Time & Space Complexity</a>
-                <a href="#asymptotic"><span class="toc-num">1.2</span> Asymptotic Notations</a>
-                <a href="#bigo"><span class="toc-num">1.3</span> Big-O Notation (Deep Dive)</a>
-                <a href="#theta-omega"><span class="toc-num">1.4</span> Big-Θ and Big-Ω</a>
-                <a href="#recurrence"><span class="toc-num">1.5</span> Recurrence Relations</a>
-                <a href="#master"><span class="toc-num">1.6</span> Master Theorem</a>
-                <a href="#quiz1"><span class="toc-num">1.7</span> Self-Test Quiz</a>
+                <a href="#analysis"><span class="toc-num">1.1</span> Analysis of Algorithms</a>
+                <a href="#math-tools"><span class="toc-num">1.2</span> Mathematical Tools</a>
+                <a href="#d-and-c"><span class="toc-num">1.3</span> Divide & Conquer</a>
+                <a href="#quiz1"><span class="toc-num">1.4</span> Self-Test Quiz</a>
             </div>
         </div>
 
-        <!-- 1.1 Time & Space Complexity -->
-        <section class="concept-section" id="complexity">
-            <h2 class="concept-title"><span class="emoji">📐</span> 1.1 Time & Space Complexity</h2>
+        <!-- 1.1 Analysis -->
+        <section class="concept-section" id="analysis">
+            <h2 class="concept-title"><span class="emoji">⏱️</span> 1.1 Analysis of Algorithms</h2>
             <div class="concept-body">
                 <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <h4>What is Algorithm Analysis?</h4>
-                    <p>Imagine you need to find a name in a phone book. You could:</p>
+                    <span class="info-box-label">💡 Time & Space Complexity</span>
+                    <p>Algorithm analysis tells us how the runtime (Time Complexity) and memory usage (Space Complexity) of an algorithm grow as the input size ($n$) increases.</p>
                     <ul>
-                        <li><strong>Method A:</strong> Check every page from start → takes ~1000 steps for 1000 pages</li>
-                        <li><strong>Method B:</strong> Open the middle, decide which half to search → takes ~10 steps for 1000 pages</li>
-                    </ul>
-                    <p>Algorithm analysis answers: <strong>"How does the number of steps grow as input grows?"</strong> — not the exact time in seconds, but the <em>growth rate</em>.</p>
-                </div>
-
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Technical Details</span>
-                    <h4>Time Complexity</h4>
-                    <p><strong>Definition:</strong> The number of primitive operations (comparisons, assignments, arithmetic) an algorithm performs as a function of input size <span class="math">n</span>.</p>
-                    <p><strong>How to calculate:</strong></p>
-                    <ul>
-                        <li>Count the number of times each statement executes</li>
-                        <li>Sum up all operations</li>
-                        <li>Express as a function <span class="math">T(n)</span></li>
-                        <li>Keep only the dominant (fastest-growing) term</li>
-                    </ul>
-                    <h4 style="margin-top: 1rem;">Space Complexity</h4>
-                    <p><strong>Definition:</strong> The total memory (auxiliary + input) used by an algorithm as a function of <span class="math">n</span>.</p>
-                    <ul>
-                        <li><strong>Auxiliary space:</strong> Extra space beyond the input (e.g., temporary arrays, recursive call stack)</li>
-                        <li><strong>In-place algorithm:</strong> Uses O(1) auxiliary space (e.g., Bubble Sort)</li>
-                    </ul>
-                </div>
-
-                <div class="info-box example">
-                    <span class="info-box-label">📝 Step-by-Step Example</span>
-                    <h4>Counting operations in a nested loop</h4>
-                    <div class="code-block">
-                        <div class="code-header">
-                            <span class="code-lang">C++</span>
-                            <button class="code-copy">Copy</button>
-                        </div>
-                        <div class="code-body">
-<pre><span class="keyword">int</span> <span class="function">sum</span> = <span class="number">0</span>;                      <span class="comment">// 1 operation</span>
-<span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < n; i++)          <span class="comment">// runs n times</span>
-    <span class="keyword">for</span> (<span class="keyword">int</span> j = <span class="number">0</span>; j < n; j++)      <span class="comment">// runs n times for each i</span>
-        sum += A[i][j];              <span class="comment">// 1 operation per iteration</span></pre>
-                        </div>
-                    </div>
-                    <p><strong>Analysis:</strong></p>
-                    <ul>
-                        <li>Outer loop runs <span class="math">n</span> times</li>
-                        <li>Inner loop runs <span class="math">n</span> times for each outer iteration</li>
-                        <li>Total operations = <span class="math">1 + n × n × 1 = n² + 1</span></li>
-                        <li>Dominant term: <span class="math">n²</span></li>
-                    </ul>
-                    <div class="formula">
-                        <span class="label">Time Complexity</span>
-                        T(n) = O(n²)
-                    </div>
-                </div>
-
-                <div class="info-box application">
-                    <span class="info-box-label">🌍 Real-World Application</span>
-                    <ul>
-                        <li><strong>Google Search:</strong> Must find results in milliseconds — choosing O(log n) over O(n) matters when n = billions of pages</li>
-                        <li><strong>GPS Navigation:</strong> Dijkstra's O((V+E) log V) lets you find fastest routes in real-time</li>
-                        <li><strong>Database Queries:</strong> Indexed search is O(log n) vs full scan O(n) — the difference between 0.001s and 10s</li>
-                    </ul>
-                </div>
-
-                <div class="info-box trap">
-                    <span class="info-box-label">⚠️ Common Mistakes & Exam Traps</span>
-                    <ul>
-                        <li><strong>Trap 1:</strong> Confusing time complexity with actual running time. O(n²) can be faster than O(n log n) for small n!</li>
-                        <li><strong>Trap 2:</strong> Forgetting to count recursive call stack in space complexity. Recursive factorial uses O(n) space, not O(1)!</li>
-                        <li><strong>Trap 3:</strong> "Inner loop depends on outer loop" — <code>for j=0 to i</code> gives O(n²/2) = O(n²), NOT O(n)</li>
-                        <li><strong>Trap 4:</strong> Constants don't matter in Big-O: O(3n) = O(n), O(n² + 1000n) = O(n²)</li>
+                        <li><strong>Time Complexity:</strong> Focuses on the number of basic operations executed.</li>
+                        <li><strong>Space Complexity:</strong> Analyzes the extra memory space required.</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- 1.2 Asymptotic Notations Overview -->
-        <section class="concept-section" id="asymptotic">
-            <h2 class="concept-title"><span class="emoji">📊</span> 1.2 Asymptotic Notations — Overview</h2>
+        <!-- 1.2 Math Tools -->
+        <section class="concept-section" id="math-tools">
+            <h2 class="concept-title"><span class="emoji">🧮</span> 1.2 Mathematical Tools</h2>
+            <div class="concept-body">
+                <div class="info-box technical">
+                    <span class="info-box-label">⚙️ Asymptotic Notation (O, Θ, Ω)</span>
+                    <p>Mathematical bounds to classify algorithms based on performance:</p>
+                    <div class="algo-compare">
+                        <div class="algo-side">
+                            <h4>Big-O (O) - Upper Bound</h4>
+                            <p>Worst-case scenario. $f(n)$ is bounded above by $g(n)$.</p>
+                        </div>
+                        <div class="algo-vs"></div>
+                        <div class="algo-side">
+                            <h4>Big-Omega (Ω) - Lower Bound</h4>
+                            <p>Best-case scenario. $f(n)$ is bounded below by $g(n)$.</p>
+                        </div>
+                        <div class="algo-vs"></div>
+                        <div class="algo-side">
+                            <h4>Big-Theta (Θ) - Tight Bound</h4>
+                            <p>Average-case. $f(n)$ is bounded tightly (above and below).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box example">
+                    <span class="info-box-label">📝 Recurrence Relations</span>
+                    <p>Divide and Conquer algorithms use recursive calls. We express their running time as a recurrence relation, typically solved using substitution or the Master Theorem.</p>
+                    <div class="formula">
+                        <span class="label">Example</span>
+                        $T(n) = aT(n/b) + O(n^d)$  ➔  Master Theorem
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1.3 D&C -->
+        <section class="concept-section" id="d-and-c">
+            <h2 class="concept-title"><span class="emoji">🔍</span> 1.3 Divide & Conquer</h2>
             <div class="concept-body">
                 <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <h4>Why do we need multiple notations?</h4>
-                    <p>Think of it like describing someone's salary:</p>
+                    <span class="info-box-label">💡 The D&C Strategy</span>
+                    <p>Split a problem into smaller, independent subproblems. Solve them recursively, and then merge the results.</p>
+                </div>
+
+                <div class="info-box technical">
+                    <span class="info-box-label">⚙️ Key Algorithms</span>
                     <ul>
-                        <li><strong>Big-O (at most):</strong> "She earns <em>at most</em> ₹20 lakh" → upper bound</li>
-                        <li><strong>Big-Ω (at least):</strong> "She earns <em>at least</em> ₹10 lakh" → lower bound</li>
-                        <li><strong>Big-Θ (exactly around):</strong> "She earns <em>around</em> ₹15 lakh" → tight bound</li>
-                    </ul>
-                    <p>In algorithms, these tell us the growth rate from different perspectives.</p>
-                </div>
-
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Technical Details</span>
-                    <h4>The Three Notations at a Glance</h4>
-                    <div class="dry-run">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Notation</th>
-                                    <th>Meaning</th>
-                                    <th>Formal Definition</th>
-                                    <th>Use Case</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>O(g(n))</strong></td>
-                                    <td>Upper bound (≤)</td>
-                                    <td>f(n) ≤ c·g(n) for n ≥ n₀</td>
-                                    <td>Worst case analysis</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Ω(g(n))</strong></td>
-                                    <td>Lower bound (≥)</td>
-                                    <td>f(n) ≥ c·g(n) for n ≥ n₀</td>
-                                    <td>Best case / lower limit</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Θ(g(n))</strong></td>
-                                    <td>Tight bound (=)</td>
-                                    <td>c₁·g(n) ≤ f(n) ≤ c₂·g(n)</td>
-                                    <td>Exact growth rate</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="tip-box">
-                    <span class="tip-icon">💡</span>
-                    <p><strong>Exam Tip:</strong> If asked "What is the time complexity of Merge Sort?", say <span class="math">Θ(n log n)</span> — it's tight. If asked "What is the upper bound?", say <span class="math">O(n log n)</span>. Technically O(n²) is also an upper bound, but give the tightest one!</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 1.3 Big-O Deep Dive -->
-        <section class="concept-section" id="bigo">
-            <h2 class="concept-title"><span class="emoji">🔺</span> 1.3 Big-O Notation — Deep Dive</h2>
-            <div class="concept-body">
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Formal Definition</span>
-                    <div class="formula">
-                        <span class="label">Big-O Definition</span>
-                        f(n) = O(g(n)) if ∃ constants c > 0, n₀ > 0 such that f(n) ≤ c·g(n) ∀ n ≥ n₀
-                    </div>
-                    <p><strong>In plain English:</strong> After some point n₀, f(n) is always below or equal to c times g(n). We're saying g(n) grows at least as fast as f(n).</p>
-                </div>
-
-                <div class="info-box example">
-                    <span class="info-box-label">📝 Proof Example</span>
-                    <h4>Prove that 3n² + 5n + 2 = O(n²)</h4>
-                    <div class="step-list">
-                        <div class="step-item">
-                            <h4>Set up the inequality</h4>
-                            <p>We need to find c and n₀ such that: <span class="math">3n² + 5n + 2 ≤ c·n²</span></p>
-                        </div>
-                        <div class="step-item">
-                            <h4>Simplify for large n</h4>
-                            <p>For n ≥ 1: <span class="math">5n ≤ 5n²</span> and <span class="math">2 ≤ 2n²</span></p>
-                            <p>So: <span class="math">3n² + 5n + 2 ≤ 3n² + 5n² + 2n² = 10n²</span></p>
-                        </div>
-                        <div class="step-item">
-                            <h4>Choose constants</h4>
-                            <p>Pick <span class="math">c = 10</span>, <span class="math">n₀ = 1</span></p>
-                            <p>✅ For all n ≥ 1: <span class="math">3n² + 5n + 2 ≤ 10n²</span></p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Growth Rate Hierarchy</span>
-                    <h4>Common complexities from fastest to slowest:</h4>
-                    <div class="formula">
-                        O(1) < O(log n) < O(√n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ) < O(n!)
-                    </div>
-                    <div class="dry-run">
-                        <table>
-                            <thead>
-                                <tr><th>n</th><th>log n</th><th>n</th><th>n log n</th><th>n²</th><th>2ⁿ</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr><td>10</td><td>3.3</td><td>10</td><td>33</td><td>100</td><td>1,024</td></tr>
-                                <tr><td>100</td><td>6.6</td><td>100</td><td>664</td><td>10,000</td><td>1.27 × 10³⁰</td></tr>
-                                <tr><td>1000</td><td>10</td><td>1000</td><td>9,966</td><td>1,000,000</td><td>∞</td></tr>
-                                <tr class="highlight-row"><td>10⁶</td><td>20</td><td>10⁶</td><td>2×10⁷</td><td>10¹²</td><td>∞∞∞</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p style="margin-top: 1rem;">The highlighted row shows why O(n²) becomes infeasible at large scale — 10¹² operations at 10⁹ ops/sec = 1000 seconds!</p>
-                </div>
-
-                <div class="info-box trap">
-                    <span class="info-box-label">⚠️ Common Mistakes</span>
-                    <ul>
-                        <li><strong>Mistake:</strong> "O(2n) is different from O(n)" → FALSE. Constants are dropped: O(2n) = O(n)</li>
-                        <li><strong>Mistake:</strong> "O(n² + n) = O(n² + n)" → Simplify! O(n² + n) = O(n²)</li>
-                        <li><strong>Mistake:</strong> "log₂n and log₁₀n are different complexities" → FALSE. All logs differ by a constant factor: O(log₂ n) = O(log₁₀ n) = O(log n)</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- 1.4 Theta and Omega -->
-        <section class="concept-section" id="theta-omega">
-            <h2 class="concept-title"><span class="emoji">⬛</span> 1.4 Big-Θ and Big-Ω</h2>
-            <div class="concept-body">
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Big-Ω (Omega) — Lower Bound</span>
-                    <div class="formula">
-                        <span class="label">Big-Ω Definition</span>
-                        f(n) = Ω(g(n)) if ∃ c > 0, n₀ > 0 such that f(n) ≥ c·g(n) ∀ n ≥ n₀
-                    </div>
-                    <p><strong>Meaning:</strong> f(n) grows <em>at least as fast</em> as g(n). It tells us the minimum growth rate.</p>
-                    <p><strong>Example:</strong> Any comparison-based sorting algorithm is Ω(n log n) — you CANNOT sort faster than n log n using comparisons.</p>
-                </div>
-
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Big-Θ (Theta) — Tight Bound</span>
-                    <div class="formula">
-                        <span class="label">Big-Θ Definition</span>
-                        f(n) = Θ(g(n)) if ∃ c₁, c₂ > 0, n₀ such that c₁·g(n) ≤ f(n) ≤ c₂·g(n) ∀ n ≥ n₀
-                    </div>
-                    <p><strong>Meaning:</strong> f(n) grows at <em>exactly</em> the same rate as g(n). It's both O(g(n)) AND Ω(g(n)).</p>
-                    <p><strong>Key insight:</strong> <span class="math">f(n) = Θ(g(n)) ⟺ f(n) = O(g(n)) AND f(n) = Ω(g(n))</span></p>
-                </div>
-
-                <div class="info-box example">
-                    <span class="info-box-label">📝 Example</span>
-                    <h4>Prove that 2n² + 3n = Θ(n²)</h4>
-                    <p><strong>Upper bound (O):</strong> 2n² + 3n ≤ 2n² + 3n² = 5n² → c₂ = 5, n₀ = 1 ✅</p>
-                    <p><strong>Lower bound (Ω):</strong> 2n² + 3n ≥ 2n² → c₁ = 2, n₀ = 1 ✅</p>
-                    <p>Since both hold: <span class="math">2n² + 3n = Θ(n²)</span> ✅</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 1.5 Recurrence Relations -->
-        <section class="concept-section" id="recurrence">
-            <h2 class="concept-title"><span class="emoji">🔄</span> 1.5 Recurrence Relations</h2>
-            <div class="concept-body">
-                <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <h4>What is a Recurrence?</h4>
-                    <p>A recurrence relation describes the running time of a recursive algorithm. It says: "The time to solve a problem of size n equals the time to solve smaller subproblems plus the time to combine them."</p>
-                    <p><strong>Example:</strong> Merge Sort splits the array in half, sorts both, then merges:</p>
-                    <div class="formula">
-                        T(n) = 2T(n/2) + O(n)
-                    </div>
-                    <p>"Time for n = Time for two halves + Time to merge"</p>
-                </div>
-
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Three Methods to Solve Recurrences</span>
-                    <h4>Method 1: Substitution (Guess & Prove)</h4>
-                    <ul>
-                        <li>Guess the solution (e.g., T(n) = O(n log n))</li>
-                        <li>Prove it by induction</li>
-                        <li>Best when you can intuit the answer</li>
-                    </ul>
-                    <h4 style="margin-top: 1rem;">Method 2: Recursion Tree</h4>
-                    <ul>
-                        <li>Draw the tree of recursive calls</li>
-                        <li>Calculate work done at each level</li>
-                        <li>Sum up all levels</li>
-                        <li>Best for visualizing the total work</li>
-                    </ul>
-                    <h4 style="margin-top: 1rem;">Method 3: Master Theorem (Fastest!)</h4>
-                    <ul>
-                        <li>Applies to recurrences of the form T(n) = aT(n/b) + O(nᵈ)</li>
-                        <li>Compare log_b(a) with d to get the answer directly</li>
-                        <li>Best for exam speed</li>
-                    </ul>
-                </div>
-
-                <div class="info-box example">
-                    <span class="info-box-label">📝 Recursion Tree Example</span>
-                    <h4>Solve T(n) = 2T(n/2) + n</h4>
-                    <div class="diagram-box">
-<pre>
-Level 0:              n                    → work = n
-                    /   \
-Level 1:         n/2     n/2              → work = n
-                / \     / \
-Level 2:     n/4  n/4 n/4  n/4           → work = n
-              ...   ...  ...   ...
-Level k:     1  1  1  1  ...  1  1  1    → work = n
-
-Total levels = log₂(n)
-Total work = n × log₂(n) = n log n
-</pre>
-                    </div>
-                    <div class="formula">
-                        T(n) = Θ(n log n)
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 1.6 Master Theorem -->
-        <section class="concept-section" id="master">
-            <h2 class="concept-title"><span class="emoji">👑</span> 1.6 Master Theorem</h2>
-            <div class="concept-body">
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ The Master Theorem</span>
-                    <h4>For recurrences of the form: T(n) = aT(n/b) + O(n<sup>d</sup>)</h4>
-                    <p>Where: a ≥ 1 (number of subproblems), b > 1 (subproblem shrink factor), d ≥ 0 (work outside recursion)</p>
-                    <p>Compute <span class="math">log_b(a)</span> and compare with <span class="math">d</span>:</p>
-                    <div class="dry-run">
-                        <table>
-                            <thead>
-                                <tr><th>Case</th><th>Condition</th><th>Result</th><th>Intuition</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>Case 1</strong></td>
-                                    <td>d < log_b(a)</td>
-                                    <td>T(n) = Θ(n^(log_b a))</td>
-                                    <td>Leaf work dominates</td>
-                                </tr>
-                                <tr class="highlight-row">
-                                    <td><strong>Case 2</strong></td>
-                                    <td>d = log_b(a)</td>
-                                    <td>T(n) = Θ(n^d · log n)</td>
-                                    <td>Work balanced across levels</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Case 3</strong></td>
-                                    <td>d > log_b(a)</td>
-                                    <td>T(n) = Θ(n^d)</td>
-                                    <td>Root work dominates</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="info-box example">
-                    <span class="info-box-label">📝 Worked Examples</span>
-                    <h4>Example 1: T(n) = 2T(n/2) + n (Merge Sort)</h4>
-                    <p>a = 2, b = 2, d = 1 → log₂(2) = 1 = d → <strong>Case 2</strong> → <span class="math">T(n) = Θ(n log n)</span> ✅</p>
-                    
-                    <h4 style="margin-top: 1rem;">Example 2: T(n) = 4T(n/2) + n (hypothetical)</h4>
-                    <p>a = 4, b = 2, d = 1 → log₂(4) = 2 > 1 = d → <strong>Case 1</strong> → <span class="math">T(n) = Θ(n²)</span></p>
-                    
-                    <h4 style="margin-top: 1rem;">Example 3: T(n) = 2T(n/2) + n² (hypothetical)</h4>
-                    <p>a = 2, b = 2, d = 2 → log₂(2) = 1 < 2 = d → <strong>Case 3</strong> → <span class="math">T(n) = Θ(n²)</span></p>
-                    
-                    <h4 style="margin-top: 1rem;">Example 4: T(n) = 7T(n/2) + n² (Strassen's)</h4>
-                    <p>a = 7, b = 2, d = 2 → log₂(7) ≈ 2.81 > 2 = d → <strong>Case 1</strong> → <span class="math">T(n) = Θ(n^2.81)</span></p>
-                </div>
-
-                <div class="info-box trap">
-                    <span class="info-box-label">⚠️ Exam Traps</span>
-                    <ul>
-                        <li><strong>Trap:</strong> Master theorem does NOT apply to T(n) = 2T(n/2) + n·log n (non-polynomial extra work)</li>
-                        <li><strong>Trap:</strong> T(n) = T(n-1) + n is NOT in the form aT(n/b). Use substitution or recursion tree instead!</li>
-                        <li><strong>Trap:</strong> Confusing a, b, and d. Always identify them clearly first.</li>
+                        <li><strong>Binary Search:</strong> Divides a sorted array in half. $T(n) = T(n/2) + O(1) \rightarrow O(\log n)$.</li>
+                        <li><strong>Merge Sort:</strong> Divide into halves, sort, and merge in $O(n)$ time. $T(n) = 2T(n/2) + O(n) \rightarrow O(n \log n)$.</li>
+                        <li><strong>Quick Sort:</strong> Select a pivot, partition elements. Average case $O(n \log n)$, worst case $O(n^2)$.</li>
+                        <li><strong>Strassen's Matrix Multiplication:</strong> Multiplies $N \times N$ matrices in $O(n^{2.81})$ time instead of naive $O(n^3)$. Recurrence: $T(n) = 7T(n/2) + O(n^2)$.</li>
                     </ul>
                 </div>
             </div>
@@ -438,95 +129,27 @@ Total work = n × log₂(n) = n log n
 
         <!-- Quiz -->
         <section class="concept-section" id="quiz1">
-            <h2 class="concept-title"><span class="emoji">🎯</span> 1.7 Self-Test Quiz</h2>
+            <h2 class="concept-title"><span class="emoji">🎯</span> 1.4 Self-Test Quiz</h2>
             <div class="concept-body">
                 <div class="quiz-container">
-                    <p class="quiz-question">Q1: What is the time complexity of this code?<br><code>for(i=1; i<=n; i=i*2) { print(i); }</code></p>
+                    <p class="quiz-question">What is the recurrence relation for Merge Sort?</p>
                     <div class="quiz-options">
-                        <div class="quiz-option" data-correct="false">
-                            <span class="option-letter">A</span> O(n)
-                        </div>
-                        <div class="quiz-option" data-correct="true">
-                            <span class="option-letter">B</span> O(log n)
-                        </div>
-                        <div class="quiz-option" data-correct="false">
-                            <span class="option-letter">C</span> O(n log n)
-                        </div>
-                        <div class="quiz-option" data-correct="false">
-                            <span class="option-letter">D</span> O(n²)
-                        </div>
+                        <div class="quiz-option" data-correct="false"><span class="option-letter">A</span> $T(n) = T(n/2) + O(1)$</div>
+                        <div class="quiz-option" data-correct="true"><span class="option-letter">B</span> $T(n) = 2T(n/2) + O(n)$</div>
+                        <div class="quiz-option" data-correct="false"><span class="option-letter">C</span> $T(n) = 7T(n/2) + O(n^2)$</div>
                     </div>
-                    <div class="quiz-explanation">
-                        <strong>Explanation:</strong> The loop variable <code>i</code> is multiplied by 2 each time (1, 2, 4, 8, ..., n). It takes log₂(n) steps to reach n. This is a classic exam question — whenever the loop variable multiplies/divides, think logarithmic!
-                    </div>
-                </div>
-
-                <div class="quiz-container">
-                    <p class="quiz-question">Q2: Using Master Theorem, solve T(n) = 9T(n/3) + n</p>
-                    <div class="quiz-options">
-                        <div class="quiz-option" data-correct="false">
-                            <span class="option-letter">A</span> Θ(n log n)
-                        </div>
-                        <div class="quiz-option" data-correct="true">
-                            <span class="option-letter">B</span> Θ(n²)
-                        </div>
-                        <div class="quiz-option" data-correct="false">
-                            <span class="option-letter">C</span> Θ(n³)
-                        </div>
-                        <div class="quiz-option" data-correct="false">
-                            <span class="option-letter">D</span> Θ(n)
-                        </div>
-                    </div>
-                    <div class="quiz-explanation">
-                        <strong>Explanation:</strong> a=9, b=3, d=1. log₃(9) = 2 > 1 = d → Case 1 → T(n) = Θ(n^(log₃ 9)) = Θ(n²). The leaf work dominates!
-                    </div>
-                </div>
-
-                <div class="quiz-container">
-                    <p class="quiz-question">Q3: Which statement about Big-Θ is TRUE?</p>
-                    <div class="quiz-options">
-                        <div class="quiz-option" data-correct="false">
-                            <span class="option-letter">A</span> Θ(n) means exactly n operations
-                        </div>
-                        <div class="quiz-option" data-correct="true">
-                            <span class="option-letter">B</span> f(n) = Θ(g(n)) means f(n) is both O(g(n)) and Ω(g(n))
-                        </div>
-                        <div class="quiz-option" data-correct="false">
-                            <span class="option-letter">C</span> Θ is always the worst case
-                        </div>
-                        <div class="quiz-option" data-correct="false">
-                            <span class="option-letter">D</span> Θ(n²) and O(n²) are the same thing
-                        </div>
-                    </div>
-                    <div class="quiz-explanation">
-                        <strong>Explanation:</strong> Big-Θ gives a tight bound — it means the function is sandwiched between c₁·g(n) and c₂·g(n). It's both an upper bound (O) and a lower bound (Ω). It does NOT mean "exactly n operations" — it's about growth rate, not exact counts.
-                    </div>
+                    <div class="quiz-explanation"><strong>Explanation:</strong> Merge Sort divides the array into two halves ($2T(n/2)$) and merging takes linear time ($O(n)$).</div>
                 </div>
             </div>
         </section>
 
-        <!-- Unit Navigation -->
         <div class="unit-nav">
-            <a href="../index.html" class="unit-nav-link prev">
-                <span class="nav-dir">← Back</span>
-                <span class="nav-title">Home</span>
-            </a>
-            <a href="unit2.html" class="unit-nav-link next">
-                <span class="nav-dir">Next Unit →</span>
-                <span class="nav-title">Unit 2: Divide & Conquer</span>
-            </a>
+            <span></span>
+            <a href="unit2.html" class="unit-nav-link next"><span class="nav-dir">Next Unit →</span><span class="nav-title">Unit II: Greedy Method</span></a>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-bottom">
-                <p>DAA Mastery Hub — Built for exam success 🎯</p>
-            </div>
-        </div>
-    </footer>
-
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>DAA Mastery Hub — Built for exam success 🎯</p></div></div></footer>
     <script src="../js/main.js"></script>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unit 2: Divide & Conquer — DAA Mastery Hub</title>
-    <meta name="description" content="Master Divide and Conquer: Binary Search, Merge Sort, Quick Sort, Strassen's Matrix Multiplication with dry runs and comparisons.">
+    <title>Unit II: Greedy Method — DAA Mastery Hub</title>
+    <meta name="description" content="Master Unit II: Greedy Method concept and its applications including Knapsack, Huffman, Optimal Merge, MST, and Shortest Path.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -20,11 +20,11 @@
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle active">Units <span class="arrow">▾</span></a>
                     <ul class="dropdown-menu">
-                        <li><a href="unit1.html">Unit 1: Foundations</a></li>
-                        <li><a href="unit2.html" class="active">Unit 2: Divide & Conquer</a></li>
-                        <li><a href="unit3.html">Unit 3: Greedy Algorithms</a></li>
-                        <li><a href="unit4.html">Unit 4: Dynamic Programming</a></li>
-                        <li><a href="unit5.html">Unit 5: Backtracking & B&B</a></li>
+                        <li><a href="unit1.html">Unit I: Introduction & D&C</a></li>
+                        <li><a href="unit2.html" class="active">Unit II: Greedy Method</a></li>
+                        <li><a href="unit3.html">Unit III: Dynamic Programming</a></li>
+                        <li><a href="unit4.html">Unit IV: Backtracking & B&B</a></li>
+                        <li><a href="unit5.html">Unit V: P vs NP</a></li>
                     </ul>
                 </li>
                 <li><a href="../algorithms.html">Algorithms</a></li>
@@ -38,9 +38,9 @@
 
     <section class="unit-hero">
         <div class="container">
-            <span class="unit-badge">Unit 2 of 5</span>
-            <h1>Divide and <span class="gradient-text">Conquer</span></h1>
-            <p class="unit-desc">Break complex problems into smaller subproblems, solve them recursively, and combine results — the most fundamental algorithmic paradigm.</p>
+            <span class="unit-badge">Unit II</span>
+            <h1>The <span class="gradient-text">Greedy Method</span></h1>
+            <p class="unit-desc">Learn how making the locally optimal choice at each stage can lead to a globally optimal solution in specific problem domains like spanning trees and scheduling.</p>
         </div>
     </section>
 
@@ -48,300 +48,63 @@
         <div class="toc">
             <h3>📋 In This Unit</h3>
             <div class="toc-list">
-                <a href="#dc-principle"><span class="toc-num">2.1</span> D&C Principle</a>
-                <a href="#binary-search"><span class="toc-num">2.2</span> Binary Search</a>
-                <a href="#merge-sort"><span class="toc-num">2.3</span> Merge Sort</a>
-                <a href="#quick-sort"><span class="toc-num">2.4</span> Quick Sort</a>
-                <a href="#merge-vs-quick"><span class="toc-num">2.5</span> Merge vs Quick Sort</a>
-                <a href="#strassen"><span class="toc-num">2.6</span> Strassen's Matrix Multiply</a>
-                <a href="#quiz2"><span class="toc-num">2.7</span> Self-Test Quiz</a>
+                <a href="#concept"><span class="toc-num">2.1</span> Greedy Method Concept</a>
+                <a href="#applications"><span class="toc-num">2.2</span> Classic Applications</a>
+                <a href="#graphs"><span class="toc-num">2.3</span> Graph Appplications</a>
+                <a href="#quiz2"><span class="toc-num">2.4</span> Self-Test Quiz</a>
             </div>
         </div>
 
-        <!-- 2.1 D&C Principle -->
-        <section class="concept-section" id="dc-principle">
-            <h2 class="concept-title"><span class="emoji">⚔️</span> 2.1 The Divide & Conquer Principle</h2>
+        <!-- 2.1 Concept -->
+        <section class="concept-section" id="concept">
+            <h2 class="concept-title"><span class="emoji">💡</span> 2.1 Greedy Method Concept</h2>
             <div class="concept-body">
                 <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <h4>The 3-Step Strategy</h4>
-                    <p>Think of organizing a messy bookshelf of 1000 books:</p>
+                    <span class="info-box-label">💡 How It Works</span>
+                    <p>The greedy method builds up a solution piece by piece, always choosing the next piece that offers the most immediate benefit. It assumes that a local optimum will lead to a global optimum. Once a choice is made, it is never reconsidered.</p>
+                    <p>Two key ingredients for a Greedy strategy to work:</p>
                     <ul>
-                        <li><strong>Divide:</strong> Split into two piles of 500 books each</li>
-                        <li><strong>Conquer:</strong> Sort each pile (recursively split further until 1 book)</li>
-                        <li><strong>Combine:</strong> Merge the two sorted piles into one sorted shelf</li>
-                    </ul>
-                    <p><strong>Key insight:</strong> A problem of size n becomes multiple problems of size n/b. The recursion stops at a base case (size 1 or 0).</p>
-                </div>
-
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ General Recurrence</span>
-                    <div class="formula">
-                        <span class="label">D&C Recurrence Template</span>
-                        T(n) = aT(n/b) + f(n)
-                    </div>
-                    <ul>
-                        <li><span class="math">a</span> = number of subproblems</li>
-                        <li><span class="math">n/b</span> = size of each subproblem</li>
-                        <li><span class="math">f(n)</span> = cost of dividing + combining</li>
+                        <li><strong>Greedy Choice Property:</strong> A global optimum can be arrived at by selecting a local optimum.</li>
+                        <li><strong>Optimal Substructure:</strong> An optimal solution to the problem contains optimal solutions to sub-problems.</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- 2.2 Binary Search -->
-        <section class="concept-section" id="binary-search">
-            <h2 class="concept-title"><span class="emoji">🔍</span> 2.2 Binary Search</h2>
+        <!-- 2.2 Classic Applications -->
+        <section class="concept-section" id="applications">
+            <h2 class="concept-title"><span class="emoji">🎒</span> 2.2 Classic Applications</h2>
             <div class="concept-body">
-                <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <p>Guess a number 1–100. Your friend says "higher" or "lower." You always guess the middle — this eliminates half the possibilities each time. That's binary search! It requires a <strong>sorted</strong> array.</p>
-                </div>
-
-                <div class="info-box example">
-                    <span class="info-box-label">📝 Dry Run</span>
-                    <h4>Find key = 23 in [2, 5, 8, 12, 16, 23, 38, 45, 67]</h4>
-                    <div class="dry-run">
-                        <table>
-                            <thead><tr><th>Step</th><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Action</th></tr></thead>
-                            <tbody>
-                                <tr><td>1</td><td>0</td><td>8</td><td>4</td><td>16</td><td>23 > 16 → low = 5</td></tr>
-                                <tr><td>2</td><td>5</td><td>8</td><td>6</td><td>38</td><td>23 < 38 → high = 5</td></tr>
-                                <tr class="highlight-row"><td>3</td><td>5</td><td>5</td><td>5</td><td>23</td><td>✅ FOUND at index 5</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p>Only 3 comparisons for 9 elements! Linear search could take up to 9.</p>
-                </div>
-
                 <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Code & Complexity</span>
-                    <div class="code-block">
-                        <div class="code-header"><span class="code-lang">C++</span><button class="code-copy">Copy</button></div>
-                        <div class="code-body">
-<pre><span class="keyword">int</span> <span class="function">binarySearch</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> n, <span class="keyword">int</span> key) {
-    <span class="keyword">int</span> low = <span class="number">0</span>, high = n - <span class="number">1</span>;
-    <span class="keyword">while</span> (low <= high) {
-        <span class="keyword">int</span> mid = low + (high - low) / <span class="number">2</span>;  <span class="comment">// avoids overflow!</span>
-        <span class="keyword">if</span> (arr[mid] == key) <span class="keyword">return</span> mid;
-        <span class="keyword">else if</span> (arr[mid] < key) low = mid + <span class="number">1</span>;
-        <span class="keyword">else</span> high = mid - <span class="number">1</span>;
-    }
-    <span class="keyword">return</span> -<span class="number">1</span>;  <span class="comment">// not found</span>
-}</pre>
-                        </div>
-                    </div>
-                    <div class="formula">
-                        <span class="label">Recurrence</span>
-                        T(n) = T(n/2) + O(1) → T(n) = O(log n)
-                    </div>
-                    <p>Using Master Theorem: a=1, b=2, d=0 → log₂(1) = 0 = d → Case 2 → <span class="math">Θ(log n)</span></p>
-                </div>
-
-                <div class="info-box trap">
-                    <span class="info-box-label">⚠️ Exam Traps</span>
+                    <span class="info-box-label">⚙️ Key Algorithms</span>
                     <ul>
-                        <li><strong>Trap:</strong> Using <code>mid = (low + high) / 2</code> can overflow! Use <code>mid = low + (high - low) / 2</code></li>
-                        <li><strong>Trap:</strong> Binary search REQUIRES a sorted array. If unsorted → sort first (O(n log n)) or use linear search</li>
-                        <li><strong>Trap:</strong> Off-by-one errors: <code>low <= high</code> not <code>low < high</code> — missing the = misses single-element cases</li>
+                        <li><strong>Fractional Knapsack:</strong> Items can be broken down. Sort items by value/weight ratio decreasingly and pick greedily until the knapsack is full. Time complexity $O(n \log n)$.</li>
+                        <li><strong>Job Sequencing with Deadlines:</strong> Goal is to maximize profit. Sort jobs by profit decreasingly, assign each to the latest possible free slot before its deadline. Time complexity $O(n^2)$.</li>
+                        <li><strong>Optimal Merge Patterns:</strong> Merging multiple sorted files to minimize move operations. Use a Min-Heap (priority queue) to always merge the two smallest files first. Time complexity $O(n \log n)$.</li>
+                        <li><strong>Huffman Coding:</strong> A lossless data compression algorithm. Builds a prefix tree using a greedy approach where characters with lowest frequencies are merged first. Time complexity $O(n \log n)$.</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- 2.3 Merge Sort -->
-        <section class="concept-section" id="merge-sort">
-            <h2 class="concept-title"><span class="emoji">🔀</span> 2.3 Merge Sort</h2>
+        <!-- 2.3 Graph Applications -->
+        <section class="concept-section" id="graphs">
+            <h2 class="concept-title"><span class="emoji">🗺️</span> 2.3 Graph Applications</h2>
             <div class="concept-body">
-                <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <p>Split the deck of cards into individual cards. Then merge pairs of sorted piles: compare the top cards, take the smaller one. Repeat until fully sorted. The magic: merging two sorted lists is easy and takes O(n)!</p>
-                </div>
-
-                <div class="info-box example">
-                    <span class="info-box-label">📝 Dry Run</span>
-                    <h4>Sort [38, 27, 43, 3, 9, 82, 10]</h4>
-                    <div class="diagram-box">
-<pre>
-                [38, 27, 43, 3, 9, 82, 10]
-                /                         \
-        [38, 27, 43, 3]           [9, 82, 10]
-        /            \             /         \
-    [38, 27]     [43, 3]       [9, 82]     [10]
-    /    \       /    \        /    \        |
-  [38]  [27]  [43]  [3]    [9]  [82]     [10]
-    \    /       \    /      \    /          |
-    [27, 38]    [3, 43]    [9, 82]        [10]
-        \        /              \          /
-    [3, 27, 38, 43]          [9, 10, 82]
-            \                    /
-       [3, 9, 10, 27, 38, 43, 82]  ✅
-</pre>
-                    </div>
-                </div>
-
                 <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Code & Complexity</span>
-                    <div class="code-block">
-                        <div class="code-header"><span class="code-lang">C++</span><button class="code-copy">Copy</button></div>
-                        <div class="code-body">
-<pre><span class="keyword">void</span> <span class="function">merge</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> l, <span class="keyword">int</span> m, <span class="keyword">int</span> r) {
-    <span class="keyword">int</span> n1 = m - l + <span class="number">1</span>, n2 = r - m;
-    <span class="keyword">int</span> L[n1], R[n2];
-    <span class="keyword">for</span>(<span class="keyword">int</span> i=<span class="number">0</span>; i&lt;n1; i++) L[i] = arr[l+i];
-    <span class="keyword">for</span>(<span class="keyword">int</span> j=<span class="number">0</span>; j&lt;n2; j++) R[j] = arr[m+<span class="number">1</span>+j];
-    <span class="keyword">int</span> i=<span class="number">0</span>, j=<span class="number">0</span>, k=l;
-    <span class="keyword">while</span>(i&lt;n1 && j&lt;n2)
-        arr[k++] = (L[i] <= R[j]) ? L[i++] : R[j++];
-    <span class="keyword">while</span>(i&lt;n1) arr[k++] = L[i++];
-    <span class="keyword">while</span>(j&lt;n2) arr[k++] = R[j++];
-}
-
-<span class="keyword">void</span> <span class="function">mergeSort</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> l, <span class="keyword">int</span> r) {
-    <span class="keyword">if</span>(l < r) {
-        <span class="keyword">int</span> m = l + (r-l)/<span class="number">2</span>;
-        mergeSort(arr, l, m);
-        mergeSort(arr, m+<span class="number">1</span>, r);
-        merge(arr, l, m, r);
-    }
-}</pre>
-                        </div>
-                    </div>
-                    <div class="formula">
-                        <span class="label">Complexity</span>
-                        T(n) = 2T(n/2) + O(n) → Θ(n log n) — ALL cases | Space: O(n)
-                    </div>
-                </div>
-
-                <div class="info-box application">
-                    <span class="info-box-label">🌍 Real-World Applications</span>
+                    <span class="info-box-label">⚙️ MST & Shortest Path</span>
                     <ul>
-                        <li><strong>External sorting:</strong> When data doesn't fit in RAM (databases, files) — merge sort works well with disk I/O</li>
-                        <li><strong>Counting inversions:</strong> Modified merge sort counts how "far from sorted" an array is (used in recommendation systems)</li>
-                        <li><strong>Java & Python</strong> use variants of merge sort (TimSort) as their default sorting algorithm</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2.4 Quick Sort -->
-        <section class="concept-section" id="quick-sort">
-            <h2 class="concept-title"><span class="emoji">⚡</span> 2.4 Quick Sort</h2>
-            <div class="concept-body">
-                <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <p>Pick a "pivot" element. Put everything smaller on the left, everything larger on the right. Now the pivot is in its final position! Recursively sort left and right halves. The key operation is <strong>partition</strong>.</p>
-                </div>
-
-                <div class="info-box example">
-                    <span class="info-box-label">📝 Dry Run (Lomuto Partition)</span>
-                    <h4>Sort [10, 80, 30, 90, 40, 50, 70] with pivot = last element (70)</h4>
-                    <div class="dry-run">
-                        <table>
-                            <thead><tr><th>Step</th><th>j</th><th>arr[j]</th><th>arr[j] ≤ pivot?</th><th>i</th><th>Array State</th></tr></thead>
-                            <tbody>
-                                <tr><td>Init</td><td>—</td><td>—</td><td>—</td><td>-1</td><td>[10, 80, 30, 90, 40, 50, <strong>70</strong>]</td></tr>
-                                <tr><td>1</td><td>0</td><td>10</td><td>Yes → swap</td><td>0</td><td>[<u>10</u>, 80, 30, 90, 40, 50, 70]</td></tr>
-                                <tr><td>2</td><td>1</td><td>80</td><td>No</td><td>0</td><td>[10, 80, 30, 90, 40, 50, 70]</td></tr>
-                                <tr><td>3</td><td>2</td><td>30</td><td>Yes → swap(1,2)</td><td>1</td><td>[10, <u>30</u>, 80, 90, 40, 50, 70]</td></tr>
-                                <tr><td>4</td><td>3</td><td>90</td><td>No</td><td>1</td><td>[10, 30, 80, 90, 40, 50, 70]</td></tr>
-                                <tr><td>5</td><td>4</td><td>40</td><td>Yes → swap(2,4)</td><td>2</td><td>[10, 30, <u>40</u>, 90, 80, 50, 70]</td></tr>
-                                <tr><td>6</td><td>5</td><td>50</td><td>Yes → swap(3,5)</td><td>3</td><td>[10, 30, 40, <u>50</u>, 80, 90, 70]</td></tr>
-                                <tr class="highlight-row"><td>Final</td><td>—</td><td>—</td><td>swap(4, pivot)</td><td>4</td><td>[10, 30, 40, 50, <strong>70</strong>, 90, 80]</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p>70 is now at its correct position (index 4). Left: [10,30,40,50], Right: [90,80] → recurse!</p>
-                </div>
-
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Complexity Analysis</span>
-                    <div class="dry-run">
-                        <table>
-                            <thead><tr><th>Case</th><th>When?</th><th>Recurrence</th><th>Complexity</th></tr></thead>
-                            <tbody>
-                                <tr class="highlight-row"><td><strong>Best</strong></td><td>Pivot splits evenly</td><td>T(n) = 2T(n/2) + n</td><td>Θ(n log n)</td></tr>
-                                <tr><td><strong>Average</strong></td><td>Random pivot</td><td>—</td><td>Θ(n log n)</td></tr>
-                                <tr><td><strong>Worst</strong></td><td>Already sorted + last element pivot</td><td>T(n) = T(n-1) + n</td><td>Θ(n²)</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p><strong>Why worst case is n²:</strong> If the array is already sorted and we always pick the last element as pivot, one partition has n-1 elements and the other has 0. This gives T(n) = T(n-1) + n = n + (n-1) + ... + 1 = n(n+1)/2 = O(n²)</p>
-                </div>
-
-                <div class="info-box trap">
-                    <span class="info-box-label">⚠️ Exam Traps</span>
-                    <ul>
-                        <li><strong>Trap:</strong> Quick Sort's worst case is O(n²), so why use it? Because average case is O(n log n) with <em>very small constants</em>, and it's in-place (O(log n) stack space)</li>
-                        <li><strong>Trap:</strong> Quick Sort is NOT stable! Equal elements may change relative order</li>
-                        <li><strong>Fix for worst case:</strong> Randomized pivot selection or median-of-three</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2.5 Merge vs Quick Sort -->
-        <section class="concept-section" id="merge-vs-quick">
-            <h2 class="concept-title"><span class="emoji">⚖️</span> 2.5 Merge Sort vs Quick Sort</h2>
-            <div class="concept-body">
-                <div class="algo-compare">
-                    <div class="algo-side">
-                        <h4>🔀 Merge Sort</h4>
-                        <div class="algo-prop"><span class="label">Best Case</span><span class="value">O(n log n)</span></div>
-                        <div class="algo-prop"><span class="label">Worst Case</span><span class="value">O(n log n)</span></div>
-                        <div class="algo-prop"><span class="label">Space</span><span class="value">O(n) — extra array</span></div>
-                        <div class="algo-prop"><span class="label">Stable?</span><span class="value">✅ Yes</span></div>
-                        <div class="algo-prop"><span class="label">In-place?</span><span class="value">❌ No</span></div>
-                        <div class="algo-prop"><span class="label">Best For</span><span class="value">Linked lists, external sort, stability needed</span></div>
-                    </div>
-                    <div class="algo-vs">VS</div>
-                    <div class="algo-side">
-                        <h4>⚡ Quick Sort</h4>
-                        <div class="algo-prop"><span class="label">Best Case</span><span class="value">O(n log n)</span></div>
-                        <div class="algo-prop"><span class="label">Worst Case</span><span class="value">O(n²)</span></div>
-                        <div class="algo-prop"><span class="label">Space</span><span class="value">O(log n) — stack</span></div>
-                        <div class="algo-prop"><span class="label">Stable?</span><span class="value">❌ No</span></div>
-                        <div class="algo-prop"><span class="label">In-place?</span><span class="value">✅ Yes</span></div>
-                        <div class="algo-prop"><span class="label">Best For</span><span class="value">Arrays, cache-friendly, practical speed</span></div>
-                    </div>
-                </div>
-
-                <div class="tip-box">
-                    <span class="tip-icon">💡</span>
-                    <p><strong>Exam Answer:</strong> "Quick Sort is faster in practice due to cache locality and smaller constant factors, but Merge Sort guarantees O(n log n) worst case and is stable. Use Merge Sort when stability matters or for linked lists; use Quick Sort for arrays when average-case performance is sufficient."</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2.6 Strassen's -->
-        <section class="concept-section" id="strassen">
-            <h2 class="concept-title"><span class="emoji">✖️</span> 2.6 Strassen's Matrix Multiplication</h2>
-            <div class="concept-body">
-                <div class="info-box intuition">
-                    <span class="info-box-label">💡 Intuition</span>
-                    <p>Standard matrix multiplication of two n×n matrices uses 8 multiplications for each 2×2 block. Strassen cleverly reduces this to <strong>7 multiplications</strong> using algebraic tricks, at the cost of more additions. This small saving compounds recursively!</p>
-                </div>
-
-                <div class="info-box technical">
-                    <span class="info-box-label">⚙️ Complexity Comparison</span>
-                    <div class="dry-run">
-                        <table>
-                            <thead><tr><th>Method</th><th>Multiplications</th><th>Recurrence</th><th>Complexity</th></tr></thead>
-                            <tbody>
-                                <tr><td>Standard</td><td>8 per block</td><td>T(n) = 8T(n/2) + O(n²)</td><td>O(n³)</td></tr>
-                                <tr class="highlight-row"><td>Strassen</td><td>7 per block</td><td>T(n) = 7T(n/2) + O(n²)</td><td>O(n^2.81)</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p><strong>Master Theorem:</strong> a=7, b=2, d=2 → log₂(7) ≈ 2.81 > 2 = d → Case 1 → <span class="math">Θ(n^2.81)</span></p>
-                </div>
-
-                <div class="info-box trap">
-                    <span class="info-box-label">⚠️ Exam Traps</span>
-                    <ul>
-                        <li><strong>Don't memorize the 7 formulas</strong> (M₁ to M₇) — exams rarely ask for them. Focus on <em>why</em> it's 7 instead of 8 and the complexity analysis</li>
-                        <li>Strassen's is practical only for <strong>very large matrices</strong> (n > ~50) due to overhead</li>
-                        <li>It's NOT numerically stable — not used in scientific computing</li>
+                        <li><strong>Minimum Spanning Tree (MST):</strong> A subgraph connecting all vertices with the minimum total edge weight.
+                            <ul>
+                                <li><strong>Prim's Algorithm:</strong> Starts with an arbitrary node, grows the spanning tree by picking the minimum weight edge from the tree to a non-tree node.</li>
+                                <li><strong>Kruskal's Algorithm:</strong> Sorts all edges by weight, adds them to the tree avoiding cycles (using Disjoint Set / Union-Find).</li>
+                            </ul>
+                        </li>
+                        <li><strong>Single Source Shortest Path:</strong> Finding the shortest path from a starting node to all others.
+                            <ul>
+                                <li><strong>Dijkstra's Algorithm:</strong> Like Prim's, it maintains a set of visited vertices. At each step, it chooses the unvisited vertex with the smallest distance from the source. Fails with negative weight edges. Time complexity $O(E \log V)$ using Min-Heap.</li>
+                            </ul>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -349,46 +112,23 @@
 
         <!-- Quiz -->
         <section class="concept-section" id="quiz2">
-            <h2 class="concept-title"><span class="emoji">🎯</span> 2.7 Self-Test Quiz</h2>
+            <h2 class="concept-title"><span class="emoji">🎯</span> 2.4 Self-Test Quiz</h2>
             <div class="concept-body">
                 <div class="quiz-container">
-                    <p class="quiz-question">Q1: What is the worst-case time complexity of Quick Sort?</p>
+                    <p class="quiz-question">Which problem is natively solved by the Greedy Approach but NOT dynamic programming?</p>
                     <div class="quiz-options">
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">A</span> O(n log n)</div>
-                        <div class="quiz-option" data-correct="true"><span class="option-letter">B</span> O(n²)</div>
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">C</span> O(n)</div>
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">D</span> O(log n)</div>
+                        <div class="quiz-option" data-correct="false"><span class="option-letter">A</span> 0/1 Knapsack</div>
+                        <div class="quiz-option" data-correct="true"><span class="option-letter">B</span> Fractional Knapsack</div>
+                        <div class="quiz-option" data-correct="false"><span class="option-letter">C</span> Traveling Salesman</div>
                     </div>
-                    <div class="quiz-explanation"><strong>Explanation:</strong> When the pivot is always the smallest or largest element (e.g., sorted array with last-element pivot), we get T(n) = T(n-1) + O(n) = O(n²).</div>
-                </div>
-
-                <div class="quiz-container">
-                    <p class="quiz-question">Q2: Which sorting algorithm is stable?</p>
-                    <div class="quiz-options">
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">A</span> Quick Sort</div>
-                        <div class="quiz-option" data-correct="true"><span class="option-letter">B</span> Merge Sort</div>
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">C</span> Heap Sort</div>
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">D</span> Selection Sort</div>
-                    </div>
-                    <div class="quiz-explanation"><strong>Explanation:</strong> Merge Sort preserves the relative order of equal elements during the merge step (using ≤ instead of <). Quick Sort and Heap Sort are NOT stable.</div>
-                </div>
-
-                <div class="quiz-container">
-                    <p class="quiz-question">Q3: Binary Search on a sorted array of 1,000,000 elements requires at most how many comparisons?</p>
-                    <div class="quiz-options">
-                        <div class="quiz-option" data-correct="true"><span class="option-letter">A</span> 20</div>
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">B</span> 1000</div>
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">C</span> 100</div>
-                        <div class="quiz-option" data-correct="false"><span class="option-letter">D</span> 500000</div>
-                    </div>
-                    <div class="quiz-explanation"><strong>Explanation:</strong> log₂(1,000,000) ≈ 19.93, so at most 20 comparisons. This is the power of O(log n)!</div>
+                    <div class="quiz-explanation"><strong>Explanation:</strong> The 0/1 knapsack requires checking item combinations (DP), but Fractional Knapsack takes parts of items greedily by value/weight ratio.</div>
                 </div>
             </div>
         </section>
 
         <div class="unit-nav">
-            <a href="unit1.html" class="unit-nav-link prev"><span class="nav-dir">← Previous</span><span class="nav-title">Unit 1: Foundations</span></a>
-            <a href="unit3.html" class="unit-nav-link next"><span class="nav-dir">Next Unit →</span><span class="nav-title">Unit 3: Greedy Algorithms</span></a>
+            <a href="unit1.html" class="unit-nav-link prev"><span class="nav-dir">← Previous Unit</span><span class="nav-title">Unit I: Introduction</span></a>
+            <a href="unit3.html" class="unit-nav-link next"><span class="nav-dir">Next Unit →</span><span class="nav-title">Unit III: DP</span></a>
         </div>
     </div>
 

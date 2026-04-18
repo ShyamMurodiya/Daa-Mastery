@@ -24,11 +24,11 @@
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle">Units <span class="arrow">▾</span></a>
                     <ul class="dropdown-menu">
-                        <li><a href="units/unit1.html">Unit 1: Foundations</a></li>
-                        <li><a href="units/unit2.html">Unit 2: Divide & Conquer</a></li>
-                        <li><a href="units/unit3.html">Unit 3: Greedy Algorithms</a></li>
-                        <li><a href="units/unit4.html">Unit 4: Dynamic Programming</a></li>
-                        <li><a href="units/unit5.html">Unit 5: Backtracking & B&B</a></li>
+                        <li><a href="units/unit1.html">Unit I: Introduction</a></li>
+                        <li><a href="units/unit2.html">Unit II: Greedy</a></li>
+                        <li><a href="units/unit3.html">Unit III: Dynamic Programming</a></li>
+                        <li><a href="units/unit4.html">Unit IV: Backtracking & Branch & Bound</a></li>
+                        <li><a href="units/unit5.html">Unit V: P vs NP</a></li>
                     </ul>
                 </li>
                 <li><a href="algorithms.html">Algorithms</a></li>
@@ -107,217 +107,168 @@
             <div class="dependency-flow">
                 <div class="flow-line"></div>
                 
-                <!-- Unit 1 -->
+                                <!-- Unit 1 -->
                 <div class="unit-card" data-unit="1" id="unit1Card">
-                    <div class="unit-number">01</div>
+                    <div class="unit-number">I</div>
                     <div class="unit-content">
-                        <h3>Foundations of Algorithm Analysis</h3>
-                        <p class="unit-prereq">Prerequisites: Basic Math, Programming</p>
+                        <h3>Introduction & Divide and Conquer</h3>
+                        <p class="unit-prereq">Prerequisites: Basic Math</p>
                         <ul class="topic-list">
                             <li>
-                                <span class="topic-icon">📐</span>
+                                <span class="topic-icon">⏱️</span>
                                 <div>
-                                    <strong>Algorithm Analysis</strong>
-                                    <span>Time & Space Complexity, counting operations</span>
+                                    <strong>Analysis of Algorithms</strong>
+                                    <span>Time/Space Complexity</span>
                                 </div>
                             </li>
                             <li>
-                                <span class="topic-icon">📊</span>
+                                <span class="topic-icon">🧮</span>
                                 <div>
-                                    <strong>Asymptotic Notations</strong>
-                                    <span>Big-O, Big-Θ, Big-Ω — formal definitions & proofs</span>
+                                    <strong>Mathematical Tools</strong>
+                                    <span>Recurrence Relations, Asymptotic Notation (O, Θ, Ω)</span>
                                 </div>
                             </li>
                             <li>
-                                <span class="topic-icon">🔄</span>
+                                <span class="topic-icon">🔍</span>
                                 <div>
-                                    <strong>Recurrence Relations</strong>
-                                    <span>Substitution, Recursion Tree, Master Theorem</span>
+                                    <strong>Divide & Conquer</strong>
+                                    <span>Binary Search, Merge Sort, Quick Sort, Strassen's Matrix Multiplication</span>
                                 </div>
                             </li>
                         </ul>
-                        <a href="units/unit1.html" class="unit-link">Study Unit 1 →</a>
+                        <a href="units/unit1.html" class="unit-link">Study Unit I →</a>
                     </div>
                 </div>
 
                 <!-- Unit 2 -->
                 <div class="unit-card" data-unit="2" id="unit2Card">
-                    <div class="unit-number">02</div>
-                    <div class="unit-content">
-                        <h3>Divide and Conquer</h3>
-                        <p class="unit-prereq">Prerequisites: Unit 1 (Recurrences, Complexity)</p>
-                        <ul class="topic-list">
-                            <li>
-                                <span class="topic-icon">🔍</span>
-                                <div>
-                                    <strong>Binary Search</strong>
-                                    <span>Iterative & recursive, variants, boundary cases</span>
-                                </div>
-                            </li>
-                            <li>
-                                <span class="topic-icon">🔀</span>
-                                <div>
-                                    <strong>Merge Sort</strong>
-                                    <span>Divide, merge, stability, O(n log n) analysis</span>
-                                </div>
-                            </li>
-                            <li>
-                                <span class="topic-icon">⚡</span>
-                                <div>
-                                    <strong>Quick Sort</strong>
-                                    <span>Partition schemes, pivot selection, worst case</span>
-                                </div>
-                            </li>
-                            <li>
-                                <span class="topic-icon">✖️</span>
-                                <div>
-                                    <strong>Strassen's Matrix Multiplication</strong>
-                                    <span>Reducing multiplications, recurrence T(n)=7T(n/2)+O(n²)</span>
-                                </div>
-                            </li>
-                        </ul>
-                        <a href="units/unit2.html" class="unit-link">Study Unit 2 →</a>
-                    </div>
-                </div>
-
-                <!-- Unit 3 -->
-                <div class="unit-card" data-unit="3" id="unit3Card">
-                    <div class="unit-number">03</div>
+                    <div class="unit-number">II</div>
                     <div class="unit-content">
                         <h3>Greedy Algorithms</h3>
-                        <p class="unit-prereq">Prerequisites: Unit 1 (Complexity), Unit 2 (Sorting)</p>
+                        <p class="unit-prereq">Prerequisites: Unit I (Complexity, Sorting)</p>
                         <ul class="topic-list">
                             <li>
-                                <span class="topic-icon">💰</span>
+                                <span class="topic-icon">💡</span>
                                 <div>
-                                    <strong>Greedy Method Fundamentals</strong>
-                                    <span>Greedy choice property, optimal substructure</span>
+                                    <strong>Greedy Method Concept</strong>
+                                    <span>Greedy choice property</span>
                                 </div>
                             </li>
                             <li>
                                 <span class="topic-icon">🎒</span>
                                 <div>
-                                    <strong>Fractional Knapsack</strong>
-                                    <span>Value/weight ratio, greedy works here (vs 0/1)</span>
-                                </div>
-                            </li>
-                            <li>
-                                <span class="topic-icon">📋</span>
-                                <div>
-                                    <strong>Job Sequencing with Deadlines</strong>
-                                    <span>Maximize profit, deadline scheduling</span>
+                                    <strong>Core Applications</strong>
+                                    <span>Knapsack, Job Sequencing, Optimal Merge</span>
                                 </div>
                             </li>
                             <li>
                                 <span class="topic-icon">🌳</span>
                                 <div>
-                                    <strong>Huffman Coding</strong>
-                                    <span>Optimal prefix codes, min-heap construction</span>
-                                </div>
-                            </li>
-                            <li>
-                                <span class="topic-icon">🗺️</span>
-                                <div>
-                                    <strong>MST & Shortest Path</strong>
-                                    <span>Prim's, Kruskal's, Dijkstra's algorithms</span>
+                                    <strong>Graph & Tree Applications</strong>
+                                    <span>Huffman Coding, MST (Kruskal/Prim), Shortest Path (Dijkstra)</span>
                                 </div>
                             </li>
                         </ul>
-                        <a href="units/unit3.html" class="unit-link">Study Unit 3 →</a>
+                        <a href="units/unit2.html" class="unit-link">Study Unit II →</a>
                     </div>
                 </div>
 
-                <!-- Unit 4 -->
-                <div class="unit-card" data-unit="4" id="unit4Card">
-                    <div class="unit-number">04</div>
+                <!-- Unit 3 -->
+                <div class="unit-card" data-unit="3" id="unit3Card">
+                    <div class="unit-number">III</div>
                     <div class="unit-content">
                         <h3>Dynamic Programming</h3>
-                        <p class="unit-prereq">Prerequisites: Unit 1–3 (Recursion, Greedy thinking)</p>
+                        <p class="unit-prereq">Prerequisites: Unit I & II</p>
                         <ul class="topic-list">
                             <li>
                                 <span class="topic-icon">🧩</span>
                                 <div>
-                                    <strong>DP Fundamentals</strong>
-                                    <span>Overlapping subproblems, optimal substructure, memoization vs tabulation</span>
+                                    <strong>DP Concept</strong>
+                                    <span>Optimal substructure, overlapping subproblems</span>
                                 </div>
                             </li>
                             <li>
                                 <span class="topic-icon">🎒</span>
                                 <div>
-                                    <strong>0/1 Knapsack</strong>
-                                    <span>DP table construction, traceback, space optimization</span>
-                                </div>
-                            </li>
-                            <li>
-                                <span class="topic-icon">📏</span>
-                                <div>
-                                    <strong>LCS & Edit Distance</strong>
-                                    <span>Longest Common Subsequence, string matching</span>
-                                </div>
-                            </li>
-                            <li>
-                                <span class="topic-icon">⛓️</span>
-                                <div>
-                                    <strong>Matrix Chain Multiplication</strong>
-                                    <span>Optimal parenthesization, diagonal filling</span>
+                                    <strong>Classic DP Problems</strong>
+                                    <span>0/1 Knapsack, Optimal BST</span>
                                 </div>
                             </li>
                             <li>
                                 <span class="topic-icon">🛤️</span>
                                 <div>
-                                    <strong>Floyd-Warshall & Bellman-Ford</strong>
-                                    <span>All-pairs & single-source shortest paths</span>
+                                    <strong>Graph DP Problems</strong>
+                                    <span>Multistage Graph, Floyd-Warshall, Bellman-Ford</span>
                                 </div>
                             </li>
                         </ul>
-                        <a href="units/unit4.html" class="unit-link">Study Unit 4 →</a>
+                        <a href="units/unit3.html" class="unit-link">Study Unit III →</a>
                     </div>
                 </div>
 
-                <!-- Unit 5 -->
-                <div class="unit-card" data-unit="5" id="unit5Card">
-                    <div class="unit-number">05</div>
+                <!-- Unit 4 -->
+                <div class="unit-card" data-unit="4" id="unit4Card">
+                    <div class="unit-number">IV</div>
                     <div class="unit-content">
                         <h3>Backtracking & Branch and Bound</h3>
-                        <p class="unit-prereq">Prerequisites: All previous units</p>
+                        <p class="unit-prereq">Prerequisites: Unit I-III</p>
                         <ul class="topic-list">
                             <li>
-                                <span class="topic-icon">♛</span>
+                                <span class="topic-icon">🔙</span>
                                 <div>
-                                    <strong>N-Queens Problem</strong>
-                                    <span>State-space tree, pruning, all solutions</span>
-                                </div>
-                            </li>
-                            <li>
-                                <span class="topic-icon">🔢</span>
-                                <div>
-                                    <strong>Sum of Subsets</strong>
-                                    <span>Inclusion/exclusion, bounding function</span>
-                                </div>
-                            </li>
-                            <li>
-                                <span class="topic-icon">🎨</span>
-                                <div>
-                                    <strong>Graph Coloring</strong>
-                                    <span>m-coloring, chromatic number, constraint checking</span>
-                                </div>
-                            </li>
-                            <li>
-                                <span class="topic-icon">🗺️</span>
-                                <div>
-                                    <strong>Hamiltonian Cycle</strong>
-                                    <span>Backtracking on adjacency, NP-complete connection</span>
+                                    <strong>Backtracking</strong>
+                                    <span>N-Queens, Hamiltonian Cycle, Graph Coloring, 15 Puzzle</span>
                                 </div>
                             </li>
                             <li>
                                 <span class="topic-icon">📦</span>
                                 <div>
-                                    <strong>Branch & Bound: 0/1 Knapsack & TSP</strong>
-                                    <span>Bounding functions, FIFO/LIFO/LC strategies</span>
+                                    <strong>Branch & Bound</strong>
+                                    <span>Traveling Salesman Problem (TSP)</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="topic-icon">🕸️</span>
+                                <div>
+                                    <strong>Other Important Concepts</strong>
+                                    <span>Lower Bound Theory, Graph Traversal</span>
                                 </div>
                             </li>
                         </ul>
-                        <a href="units/unit5.html" class="unit-link">Study Unit 5 →</a>
+                        <a href="units/unit4.html" class="unit-link">Study Unit IV →</a>
+                    </div>
+                </div>
+
+                <!-- Unit 5 -->
+                <div class="unit-card" data-unit="5" id="unit5Card">
+                    <div class="unit-number">V</div>
+                    <div class="unit-content">
+                        <h3>P vs NP</h3>
+                        <p class="unit-prereq">Prerequisites: Unit I-IV</p>
+                        <ul class="topic-list">
+                            <li>
+                                <span class="topic-icon">⚡</span>
+                                <div>
+                                    <strong>Concepts</strong>
+                                    <span>P, NP complexities</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="topic-icon">🔴</span>
+                                <div>
+                                    <strong>Types</strong>
+                                    <span>NP-Hard, NP-Complete</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="topic-icon">🔁</span>
+                                <div>
+                                    <strong>Techniques</strong>
+                                    <span>Polynomial Reduction</span>
+                                </div>
+                            </li>
+                        </ul>
+                        <a href="units/unit5.html" class="unit-link">Study Unit V →</a>
                     </div>
                 </div>
             </div>
@@ -458,11 +409,11 @@
                 <div class="footer-links">
                     <div class="footer-col">
                         <h4>Units</h4>
-                        <a href="units/unit1.html">Foundations</a>
-                        <a href="units/unit2.html">Divide & Conquer</a>
-                        <a href="units/unit3.html">Greedy</a>
-                        <a href="units/unit4.html">Dynamic Programming</a>
-                        <a href="units/unit5.html">Backtracking & B&B</a>
+                        <a href="units/unit1.html">Unit I: Introduction</a>
+                        <a href="units/unit2.html">Unit II: Greedy</a>
+                        <a href="units/unit3.html">Unit III: Dynamic Programming</a>
+                        <a href="units/unit4.html">Unit IV: Backtracking & Branch & Bound</a>
+                        <a href="units/unit5.html">Unit V: P vs NP</a>
                     </div>
                     <div class="footer-col">
                         <h4>Resources</h4>
